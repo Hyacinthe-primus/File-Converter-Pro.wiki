@@ -14,5 +14,5 @@ File Converter Pro uses a dual licensing model:
  
 ## Legal Documents
  
-- [Privacy Policy](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/legal/privacy_policy_en.html)
-- [Terms of Use](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/legal/terms_conditions_en.html)
+- [Privacy Policy](https://file-converter-pro.org/legal/privacy_policy_en.html)
+- [Terms of Use](https://file-converter-pro.org/legal/terms_conditions_en.html)
