@@ -1,4 +1,4 @@
-# File Converter Pro — Wiki
+# File Converter Pro – Wiki
  
 Welcome to the official documentation for **File Converter Pro**.
  
