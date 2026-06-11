@@ -74,7 +74,13 @@ python main.py --help
 ```
  
 This prints all available flags (language, theme, context menu, achievement commands, etc.).
- 
+
+ <br/>
+
+> ![CLI mode — achievement commands in terminal](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/previews/preview_cli.png)
+
+<br/>
+
 > CLI output is only visible when running from source. The compiled `.exe` does not expose a console window.
  
 ---
