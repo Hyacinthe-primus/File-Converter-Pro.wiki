@@ -133,13 +133,15 @@ Access settings via **Ctrl+,** or the toolbar.
 
 ### Automation
 
-The Automation tab shows the current state of your watch folders and scheduled tasks. All configuration is done by editing TOML files in the `automation/` folder (click **Open automation/ folder** to open it directly).
+The Automation tab shows the current state of your watch folders and scheduled tasks. Configuration is done via TOML files in the `automation/` folder (click **Open automation/ folder** to open it directly). This folder is empty by default, you need to create your own TOML file(s).
+
+You can either create one TOML file per watch folder/task, or put all your configurations in a single file. An example covering both watch folders and scheduled tasks is available here: [example_automation.toml](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/automation/example_automation.toml).
 
 **Automation daemon**
 
 The daemon is a background process that monitors your folders and runs scheduled tasks even when the main application is closed. Enable **Launch the daemon automatically at Windows startup** to have it run silently in the background at all times.
 
-After editing any TOML file, click **Reload** to apply changes without restarting.
+After creating or editing a TOML file, click **Reload** to apply changes without restarting.
 
 ---
 
@@ -222,7 +224,7 @@ recursive  = true
 
 ### Privacy
 
-> *[TODO]*
+The Privacy tab lets you read the **Terms of Use** and **Privacy Policy** at any time. If you disagree with the Privacy Policy, you can decline it from this tab, this may restrict access to the software.
 
 ---
 
