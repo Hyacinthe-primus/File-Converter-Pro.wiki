@@ -84,10 +84,10 @@ Right-click any supported file in File Explorer -> **Convert with FCP** -> choos
 ## Statistics Dashboard
 
 A full Matplotlib-powered analytics panel showing your conversion history at a glance:
-- Animated bar chart — conversions per day
-- Animated filled line chart — processed data volume per day
-- Animated donut chart — operation type breakdown
-- Animated horizontal bar chart — format evolution over time
+- Animated bar chart – conversions per day
+- Animated filled line chart – processed data volume per day
+- Animated donut chart – operation type breakdown
+- Animated horizontal bar chart – format evolution over time
 - Filterable history table with CSV/JSON/PDF export
 
 <br/>
@@ -137,6 +137,10 @@ The Automation tab shows the current state of your watch folders and scheduled t
 
 You can either create one TOML file per watch folder/task, or put all your configurations in a single file. An example covering both watch folders and scheduled tasks is available here: [example_automation.toml](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/automation/example_automation.toml).
 
+<br/>
+
+> ![Automation tab](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/previews/automation.png)
+
 **Automation daemon**
 
 The daemon is a background process that monitors your folders and runs scheduled tasks even when the main application is closed. Enable **Launch the daemon automatically at Windows startup** to have it run silently in the background at all times.
@@ -172,7 +176,7 @@ Each entry under `[watch_folders]` is a named folder you define. The `rules` sec
 
 A scheduled task converts files in a folder at a defined time or interval. Three trigger types are available:
 
-**`cron`** — runs on a recurring schedule (daily, weekly, monthly):
+**`cron`** – runs on a recurring schedule (daily, weekly, monthly):
 
 ```toml
 [scheduled_tasks.weekly_cleanup.trigger]
@@ -189,7 +193,7 @@ hour   = 8
 minute = 0
 ```
 
-**`interval`** — runs every N hours or minutes:
+**`interval`** – runs every N hours or minutes:
 
 ```toml
 [scheduled_tasks.frequent_sync.trigger]
@@ -197,7 +201,7 @@ type  = "interval"
 hours = 6       # or: minutes = 30
 ```
 
-**`date`** — runs once at a specific date and time, then removes itself:
+**`date`** – runs once at a specific date and time, then removes itself:
 
 ```toml
 [scheduled_tasks.one_time_export.trigger]
@@ -224,7 +228,7 @@ recursive  = true
 
 ### Privacy
 
-The Privacy tab lets you read the **Terms of Use** and **Privacy Policy** at any time. If you disagree with the Privacy Policy, you can decline it from this tab, this may restrict access to the software.
+The Privacy tab lets you read the **Terms of Use** and **Privacy Policy** at any time. If you decline the Privacy Policy, the application becomes unusable until you accept it again.
 
 ---
 
@@ -238,4 +242,17 @@ Want to add your own language? File Converter Pro supports community translation
 
 ## Templates
 
-> *[TODO: saving and reusing conversion setups]*
+The Template Manager lets you save reusable conversion configurations and apply them whenever you need them.
+
+- **Create** a new template from scratch, or **Create from current settings** to save your current conversion options as a template
+- Each template stores its type (e.g. PDF to Word Conversion), creation date, last used date, and its specific configuration (e.g. conversion mode)
+- **Set as default template** to automatically apply it for that conversion type
+- **Apply this template** to use it on your current selection
+- **Edit** or **Remove** existing templates
+- **Import** and **Exporter** let you share templates as JSON files with others or back them up
+- Use **Search** and the **Type** filter to quickly find a template
+- **Refresh** reloads the template list
+
+<br/>
+
+> ![Template Manager](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/previews/template.png)
