@@ -196,11 +196,86 @@ Calls **Inno Setup** with `setup.iss` and produces `Output/FileConverterPro_Setu
 > Make sure **Inno Setup** is installed and on your PATH. Download: [jrsoftware.org/isinfo.php](https://jrsoftware.org/isinfo.php)
 
 ### Full pipeline at once
-
+ 
 ```powershell
 .\build_all.ps1
 ```
-
+ 
 ---
-
+ 
 ## Project Structure
+ 
+```
+File Converter Pro/
+│
+├── main.py                       # Entry point — splash, single instance, CLI, drag & drop
+├── config.py                     # Encrypted config manager, Windows dark mode detection
+├── translations.py               # i18n engine (FR/EN built-in + .lang file support)
+├── conversion_worker.py          # Background QThread conversion worker
+├── advanced_conversions.py       # Extra conversion routines
+├── dashboard.py                  # Statistics dashboard (Matplotlib animated charts)
+├── database.py                   # SQLite abstraction layer
+├── donate.py                     # Donation dialog — kofi, animated UI, donor flag
+├── history.py                    # Conversion history panel
+├── widgets.py                    # Shared custom Qt widgets (AnimatedCheckBox, etc.)
+├── special_events_manager.py     # Date-aware special events (birthday, new year…)
+├── system_notifier.py            # Native Windows desktop notifications
+├── quick_check.py                # Companion build-verification tool (Tkinter)
+├── daemon.py                     # Silent background daemon — runs watcher/scheduler tasks
+├── qss_helpers.py                # Shared QSS utilities
+│
+├── app/
+│   ├── __init__.py               # FadingMainWindow, FileConverterApp
+│   ├── ui.py                     # AppUIMixin — all UI construction
+│   └── logic.py                  # AppLogicMixin — all business logic
+│
+├── context_menu/
+│   ├── __init__.py
+│   ├── formats.py                # Context menu formats
+│   └── window.py                 # Quick Convert popup — Windows Shell Integration
+│
+├── converter/
+│   ├── converters.py             # AdvancedConverterEngine — all format pipelines
+│   └── advanced_db.py            # SQLite DB for conversion stats
+│
+├── achievements/
+│   ├── achievements_system.py    # Achievement definitions and unlock logic
+│   ├── achievements_manager.py   # Persistence and state management
+│   ├── achievements_ui.py        # Full achievements panel UI
+│   ├── achievements_popup.py     # Animated real-time unlock pop-up
+│   └── rank_popup.py             # Rank-up celebration dialog
+│
+├── dialogs/
+│   ├── dialogs.py                # General-purpose dialogs
+│   ├── terms_dialog.py           # Terms & Privacy acceptance dialog
+│   └── word_to_pdf_dialog.py     # Word → PDF options dialog
+│
+├── tasks/
+│   ├── __init__.py               # Automation engine: Watch Folders and Scheduled Tasks
+│   ├── watcher.py                # Folder watcher — monitors paths for new files
+│   └── scheduler.py              # Task scheduler — triggers conversions on interval/time
+│
+├── automation/
+│   └── *.toml                    # TOML rule configs for watcher & scheduler tasks
+│
+├── styles/
+│   └── themes/
+│       ├── dark/
+│       ├── light/
+│       ├── buttons.qss           # Shared — BtnOK, BtnCancel, BtnCancelRed
+│       └── *.qss / *.css
+│
+└── templates/
+    ├── templates.py              # Conversion template definitions
+    └── template_manager.py       # Save / load / apply templates
+```
+ 
+**Main window inheritance chain:**
+ 
+```
+QMainWindow
+  └── AppLogicMixin        (app/logic.py)
+        └── AppUIMixin           (app/ui.py)
+              └── FileConverterApp
+                    └── FadingMainWindow    ← instantiated at runtime
+```
