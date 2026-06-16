@@ -215,4 +215,4 @@ File Converter Pro/
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── COMMERCIAL_LICENSE.md
-├── LICENSE.md
+└── LICENSE.md
