@@ -8,7 +8,8 @@ Welcome to the official documentation for **File Converter Pro**.
 - [[How To Use]] – Workflows, keyboard shortcuts, context menu, projects
 - [[Supported Formats]] – Full format tables for documents, images, audio, and video
 - [[For End Users]] – System requirements, install options, antivirus notes
-- [[For Developers]] – Clone, dependencies, dev flags, build pipeline, project structure
+- [[For Developers]] – Clone, dependencies, dev flags, build pipeline
+- [[Directory Tree]] – Full project directory structure
 - [[Internationalization]] – How to add a translation
 - [[Known Limitations]] – Current constraints and caveats
 - [[How It Compares]] – Comparison with other tools
