@@ -113,34 +113,34 @@ python -m pytest tests/ --tb=short
 pip install ruff
 
 # Check all Python files
-ruff check .
+ruff check
 
 # Check unused imports (F401)
-ruff check . --select F401
+ruff check --select F401
 
 # Check unused variables (F841)
-ruff check . --select F841
+ruff check --select F841
 
 # Check unused imports + variables
-ruff check . --select F401,F841
+ruff check --select F401,F841
 
 # Auto-fix unused imports
-ruff check . --select F401 --fix
+ruff check --select F401 --fix
 
 # Auto-fix unused variables
-ruff check . --select F841 --fix --unsafe-fixes
+ruff check --select F841 --fix --unsafe-fixes
 
 # Auto-fix everything
-ruff check . --fix
+ruff check --fix
 
 # Code formatting (like black)
-ruff format .
+ruff format
 
 # Check function complexity (C901)
-ruff check . --select C901
+ruff check --select C901
 
 # Check duplicate imports (I001)
-ruff check . --select I001
+ruff check --select I001
 ```
 
 ---
