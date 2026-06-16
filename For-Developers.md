@@ -210,9 +210,9 @@ See the [Directory Tree](https://github.com/Hyacinthe-primus/File_Converter_Pro/
 **Main window inheritance chain:**
  
 ```
-QMainWindow
-  └── AppLogicMixin        (app/logic.py)
-        └── AppUIMixin           (app/ui.py)
-              └── FileConverterApp
-                    └── FadingMainWindow    ← instantiated at runtime
+Inheritance chain (MRO):
+    AppLogicMixin(OptimizationMixin, ImageToPdfMixin, BatchMixin, ...)
+      └── AppUIMixin(FileManagementMixin, PanelsMixin, ..., AppLogicMixin)
+            └── FileConverterApp(AppUIMixin, QMainWindow)  ← QMainWindow mixed in here
+                  └── FadingMainWindow
 ```
