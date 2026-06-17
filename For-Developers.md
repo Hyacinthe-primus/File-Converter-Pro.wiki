@@ -23,6 +23,7 @@ For contributors, translators, and anyone who wants to run or build the project 
 git clone https://github.com/Hyacinthe-primus/File_Converter_Pro.git
 cd File_Converter_Pro
 pip install -r requirements.txt
+pip install -r requirements-dev.txt             # Dev/Build dependencies
 python main.py
 ```
 
