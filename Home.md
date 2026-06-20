@@ -18,4 +18,4 @@ Welcome to the official documentation for **File Converter Pro**.
 - [[License]] – Licensing and legal
 ---
  
-> For the short overview, visit the [README](https://github.com/Hyacinthe-primus/File_Converter_Pro#readme).
+> For the Contributions visit the [Contribution guide](https://github.com/Hyacinthe-primus/File_Converter_Pro?tab=contributing-ov-file).
