@@ -192,12 +192,14 @@ Runs PyInstaller with `build.spec` and produces `dist/File Converter Pro/` (oned
 .\build_installer.ps1
 ```
 
-Calls **Inno Setup** with `setup.iss` and produces `Output/FileConverterPro_Setup_v1.0.5.exe`.
+Calls **Inno Setup** with `setup.iss` and produces `Output/FileConverterPro_Setup_<version>.exe`.
 
 > Make sure **Inno Setup** is installed and on your PATH. Download: [jrsoftware.org/isinfo.php](https://jrsoftware.org/isinfo.php)
 
 ### Full pipeline at once
  
+> **Note:** The Quick Check utility is not included in this pipeline and must be built separately using `build_quick_check.ps1`.
+
 ```powershell
 .\build_all.ps1
 ```
