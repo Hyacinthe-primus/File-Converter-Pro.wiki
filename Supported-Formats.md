@@ -4,7 +4,7 @@
 
 ---
 
-## 📄 Documents
+## Documents
 
 | Input | Output | Engine chain |
 |-------|--------|-------------|
@@ -28,7 +28,7 @@
 
 ---
 
-## 🖼️ Images
+## Images
 
 | Input | Output | Notes |
 |-------|--------|-------|
@@ -50,7 +50,7 @@ All image conversions use Pillow at maximum quality with EXIF metadata preserved
 
 ---
 
-## 🔊 Audio
+## Audio
 
 | Input | Output |
 |-------|--------|
@@ -69,7 +69,7 @@ All image conversions use Pillow at maximum quality with EXIF metadata preserved
 
 ---
 
-## 🎬 Video
+## Video
 
 | Input | Output |
 |-------|--------|

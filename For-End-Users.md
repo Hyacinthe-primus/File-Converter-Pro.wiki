@@ -83,7 +83,7 @@ RTF  → DOCX:  Word COM        ›  pypandoc          ›  striprtf + python-do
 
 ---
 
-## 🛡️ Windows Defender & Antivirus
+## Windows Defender & Antivirus
 
 It is **strongly recommended** to add the File Converter Pro folder to your Windows Defender exclusion list. The installer offers to do this automatically.
 
@@ -111,7 +111,7 @@ This removes the `Zone.Identifier` mark Windows adds to downloaded files, which 
 
 ---
 
-## ⚡ Terminal Flash on Launch
+## Terminal Flash on Launch
 
 When you first launch `File Converter Pro.exe`, a **black terminal window may flash briefly** before disappearing.
 
