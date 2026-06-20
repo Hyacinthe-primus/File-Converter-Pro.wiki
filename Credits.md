@@ -1,11 +1,11 @@
 # Credits
- 
+
 File Converter Pro was designed, built, and maintained by **Hyacinthe** (Prime Enterprises).
- 
+
 ---
- 
+
 ## Open-Source Libraries
- 
+
 | Library | Use |
 |---------|-----|
 | [PySide6 / Qt](https://www.qt.io/) | UI framework |
@@ -24,10 +24,9 @@ File Converter Pro was designed, built, and maintained by **Hyacinthe** (Prime E
 | [PyInstaller](https://pyinstaller.org/) | Windows executable packaging |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) | Installer creation |
 | [UPX](https://upx.github.io/) | Executable compression |
- 
+
 ---
- 
+
 ## Special Thanks
- 
+
 Thanks to everyone who tested the app, reported bugs, contributed translations, shared the link, or starred the repository. Your support makes a real difference.
- 

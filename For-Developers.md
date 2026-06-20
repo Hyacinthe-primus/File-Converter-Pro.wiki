@@ -197,24 +197,24 @@ Calls **Inno Setup** with `setup.iss` and produces `Output/FileConverterPro_Setu
 > Make sure **Inno Setup** is installed and on your PATH. Download: [jrsoftware.org/isinfo.php](https://jrsoftware.org/isinfo.php)
 
 ### Full pipeline at once
- 
+
 > **Note:** The Quick Check utility is not included in this pipeline and must be built separately using `build_quick_check.ps1`.
 
 ```powershell
 .\build_all.ps1
 ```
- 
+
 ---
- 
+
 ## Project Structure
 
 See the [Directory Tree](https://github.com/Hyacinthe-primus/File_Converter_Pro/wiki/Directory-Tree)
- 
+
 **Main window inheritance chain:**
- 
+
 ```
 Inheritance chain (MRO):
-    AppLogicMixin(OptimizationMixin, ImageToPdfMixin, BatchMixin, ...)
+      AppLogicMixin(OptimizationMixin, ImageToPdfMixin, BatchMixin, ...)
       └── AppUIMixin(FileManagementMixin, PanelsMixin, ..., AppLogicMixin)
             └── FileConverterApp(AppUIMixin, QMainWindow)  ← QMainWindow mixed in here
                   └── FadingMainWindow

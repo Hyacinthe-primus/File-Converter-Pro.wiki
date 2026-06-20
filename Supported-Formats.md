@@ -1,11 +1,11 @@
 # Supported Formats
- 
+
 > ![Format selection – document, image, audio, video tabs](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_formats.png)
- 
+
 ---
- 
+
 ## 📄 Documents
- 
+
 | Input | Output | Engine chain |
 |-------|--------|-------------|
 | TXT | PDF | ReportLab → pypandoc (if Pandoc installed) |
@@ -21,15 +21,15 @@
 | HTML | PDF | pdfkit (wkhtmltopdf) → WeasyPrint → ReportLab |
 | PDF | HTML | PyMuPDF dict-mode (flow layout, base64-embedded images) |
 | EPUB | PDF | pypandoc → spine-order native (images embedded) |
- 
+
 > **PDF → DOCX** has its own dedicated pipeline: `pdf2docx` (layout-preserving) → text-only fallback → image+text hybrid. Quality depends on the source PDF — scanned PDFs without an embedded text layer are only partially recoverable.
- 
+
 > **`.ppt` (legacy binary format)**: requires Microsoft Office or LibreOffice. python-pptx cannot open old `.ppt` files natively.
- 
+
 ---
- 
+
 ## 🖼️ Images
- 
+
 | Input | Output | Notes |
 |-------|--------|-------|
 | Any image | PNG | EXIF preserved |
@@ -45,13 +45,13 @@
 | Any image | J2K | |
 | Any image | DNG | via `rawpy` and ImageMagick |
 | Any image | ICO | Multi-resolution icon generation |
- 
+
 All image conversions use Pillow at maximum quality with EXIF metadata preserved.
- 
+
 ---
- 
+
 ## 🔊 Audio
- 
+
 | Input | Output |
 |-------|--------|
 | Audio | MP3 |
@@ -64,13 +64,13 @@ All image conversions use Pillow at maximum quality with EXIF metadata preserved
 | Video | WAV |
 | Video | AAC |
 | Video | FLAC |
- 
+
 > **Audio** input covers: `.mp3`, `.wav`, `.aac`, `.ogg`, `.flac`, `.m4a`
- 
+
 ---
- 
+
 ## 🎬 Video
- 
+
 | Input | Output |
 |-------|--------|
 | Video | MP4 |
@@ -78,7 +78,7 @@ All image conversions use Pillow at maximum quality with EXIF metadata preserved
 | Video | MOV |
 | Video | MKV |
 | Video | AVI |
- 
+
 > **Video** input covers: `.mp4`, `.webm`, `.mov`, `.mkv`, `.avi`
- 
+
 All audio and video conversions are powered by a bundled `ffmpeg` binary located automatically at runtime, with quality presets per format.

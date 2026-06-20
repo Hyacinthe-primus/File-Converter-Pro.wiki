@@ -1,5 +1,5 @@
 # Known Limitations
- 
+
 | Area | Details |
 |------|---------|
 | **Windows only** | Word/Excel/PowerPoint COM automation, registry-based dark mode detection, and PyInstaller packaging are all Windows-first. macOS / Linux are not currently supported (will come later). |
@@ -10,4 +10,3 @@
 | **No cloud / sync** | History, settings, and achievements are stored locally only, no backup, no multi-device profiles. |
 | **Manual distribution** | Not on the Microsoft Store. Distributed via GitHub, Official WebSite [file-converter](https://file-converter-pro.org/) and [Itch.io](https://hyacinthe-primus.itch.io/file-converter-pro). |
 | **Solo development** | Progression depends on availability outside of studies. |
- 
