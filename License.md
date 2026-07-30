@@ -8,7 +8,7 @@ File Converter Pro uses a dual licensing model:
 - **Commercial License:** For integration into proprietary or closed-source products, a separate commercial license is required. See [COMMERCIAL LICENSE](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/COMMERCIAL_LICENSE.md).
 > GPLv3 requires keeping your modifications open-source. For commercial or proprietary use, contact the author.
 
-© 2026 Prime Enterprises (Hyacinthe). All rights reserved.
+© 2026 Prime Enterprises. All rights reserved.
 
 ---
 
