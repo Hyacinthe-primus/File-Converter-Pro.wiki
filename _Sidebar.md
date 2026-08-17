@@ -9,6 +9,7 @@
 **Users**
 - [For End Users](For-End-Users)
 - [Known Limitations](Known-Limitations)
+- [Themes](Themes)
 
 **Developers**
 - [For Developers](For-Developers)

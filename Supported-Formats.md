@@ -12,6 +12,7 @@
 | TXT | DOCX | Word COM → pypandoc → python-docx native |
 | RTF | PDF | ReportLab native (full fidelity, no Office needed) |
 | RTF | DOCX | Word COM → pypandoc → striprtf + python-docx |
+| DOC / DOCX | PDF | Word COM → LibreOffice CLI → python-docx + ReportLab |
 | CSV | JSON | Native |
 | JSON | CSV | Native |
 | XLSX | PDF | Microsoft Excel COM → LibreOffice CLI → ReportLab (auto portrait/landscape, multi-sheet) |
@@ -21,10 +22,25 @@
 | HTML | PDF | pdfkit (wkhtmltopdf) → WeasyPrint → ReportLab |
 | PDF | HTML | PyMuPDF dict-mode (flow layout, base64-embedded images) |
 | EPUB | PDF | pypandoc → spine-order native (images embedded) |
+| PDF + PDF | Merged PDF | Merge with sort order: current / name A→Z, Z→A / number ↑, ↓ / date oldest, newest first |
+| DOCX + DOCX | Merged DOCX | Merge with the same sort orders as PDFs |
 
-> **PDF → DOCX** has its own dedicated pipeline: `pdf2docx` (layout-preserving) → text-only fallback → image+text hybrid. Quality depends on the source PDF — scanned PDFs without an embedded text layer are only partially recoverable.
+> **PDF → DOCX** has its own dedicated pipeline: `pdf2docx` (layout-preserving) → text-only fallback → image+text hybrid. Quality depends on the source PDF, scanned PDFs without an embedded text layer are only partially recoverable.
+
+> **Batch conversion** supports a full 3×3 matrix of inputs and outputs:
+>
+> | Input ↓ \ Output → | PDF | DOCX | PNG |
+> |---|---|---|---|
+> | **DOCX / DOC** | Word COM → LibreOffice CLI → python-docx + ReportLab | Identity copy | Render via PDF (all pages) |
+> | **PDF** | Identity copy | Word COM → LibreOffice CLI → native fitz (text + tables + embedded images) | One PNG per page |
+> | **Images** (`.jpg` `.jpeg` `.png` `.bmp` `.gif` `.tiff` `.tif` `.webp`) | Pillow → PDF page | Image embedded in DOCX | Pillow re-encode |
+> | **TXT / RTF / XLSX / PPTX / HTML / EPUB** | Engine chain (PDF targets) | Engine chain (TXT/RTF → DOCX) | Via PDF render |
+
+> Batch conversion in the file list displays entries as numbered items (`1. name_of_file`) so the order is always clear.
 
 > **`.ppt` (legacy binary format)**: requires Microsoft Office or LibreOffice. python-pptx cannot open old `.ppt` files natively.
+
+> **PDF optimization / compression** (in-app feature) is powered by Ghostscript when available, with an internal fallback otherwise.
 
 ---
 
@@ -32,6 +48,8 @@
 
 | Input | Output | Notes |
 |-------|--------|-------|
+| Image | PDF | Single image → PDF page |
+| Images | PDF (merged) | Multiple images combined into one PDF |
 | Any image | PNG | EXIF preserved |
 | Any image | JPEG | Max quality, EXIF preserved |
 | Any image | JPG | |
@@ -41,12 +59,14 @@
 | Any image | TIFF | |
 | Any image | PSD | via `psd-tools` or ImageMagick |
 | Any image | SVG | |
-| Any image | AVIF | |
+| Any image | AVIF | via `Pillow-avif-plugin` |
 | Any image | J2K | |
 | Any image | DNG | via `rawpy` and ImageMagick |
 | Any image | ICO | Multi-resolution icon generation |
 
 All image conversions use Pillow at maximum quality with EXIF metadata preserved.
+
+> **Image inputs** cover: `.jpg`, `.jpeg`, `.png`, `.bmp`, `.tiff`, `.tif`, `.webp`, `.gif`, `.heic`, `.heif`, `.jfif`, `.avif`, `.psd`, `.svg`, `.dng`, `.j2k`, `.jp2`, `.jpx`, plus RAW camera formats (`.cr2`, `.cr3`, `.nef`, `.arw`, `.orf`, `.rw2`, `.raf`).
 
 ---
 

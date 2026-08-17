@@ -30,4 +30,4 @@
 
 ## How to contribute?
 
-Please read the [Contributing guide](https://github.com/Hyacinthe-primus/File_Converter_Pro?tab=contributing-ov-file).
+Please read the [Contributing guide](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/CONTRIBUTING.md).

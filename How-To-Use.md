@@ -20,7 +20,19 @@
 3. Press **Ctrl+Shift+C** or click the Convert button
 4. The output file is saved in the same folder as the source by default
 
-![Output folder in the settings](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/previews/output_folder.png)
+![Output folder in the settings](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/output_folder.png)
+
+---
+
+## Batch Conversion
+
+1. Add your files - any mix of DOCX, PDF, images (plus TXT/RTF/XLSX/PPTX/HTML/EPUB)
+2. Click **Batch Convert**
+3. Choose the target format: **PDF**, **DOCX**, or **PNG**
+4. Pick the destination folder
+5. Watch the progress bar; a summary reports how many files were converted
+
+The file list shows entries as numbered items (`1. name_of_file`), so you can verify the order before converting. PDF → DOCX uses **Word COM → LibreOffice → native fallback**, so image-heavy PDFs (even oversized pages Word refuses) still produce a usable DOCX.
 
 ---
 
@@ -32,13 +44,25 @@
 
 Projects save your file list, target format, and any notes you added. Double-clicking a `.fcproj` file reopens the session instantly (requires file association, enabled during install).
 
+### Multi-project tabs
+
+Each project you open or create shows as a **tab in the top bar**, right next to the "File Converter Pro" title. Up to **5 projects** can be open at once:
+
+- **Click** a tab to switch to that project; clicking the tab of the project you are already on opens the project info dialog
+- **Right-click** a tab for a menu with *Project Information* and *Close tab*
+- **Double-click** a tab to rename it or edit its notes
+- Click the **✕** on a tab to close it; closing the last tab returns to a blank session
+- Reopening a project that is already open switches to its existing tab instead of creating a duplicate, and you are told the project is already open
+
+Each tab keeps its own file list, target format, and notes, so you can switch between projects without losing your place.
+
 ---
 
 ## Context Menu (Right-click in Explorer)
 
 Right-click any supported file in File Explorer -> **Convert with FCP** -> choose the target format. A Quick Convert window opens, runs the conversion, and closes automatically.
 
-> ![Context menu behavior](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/previews/preview_context_menu.gif)
+> ![Context menu behavior](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_context_menu.gif)
 
 ---
 
@@ -92,7 +116,7 @@ A full Matplotlib-powered analytics panel showing your conversion history at a g
 
 <br/>
 
-> ![Showing dashboard animations](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/previews/preview3.gif)
+> ![Showing dashboard animations](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview3.gif)
 
 ---
 
@@ -106,7 +130,7 @@ A complete gamification system backed by SQLite:
 
 <br/>
 
-> ![Achievement unlock animation](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/previews/preview4.gif)
+> ![Achievement unlock animation](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview4.gif)
 
 ---
 
@@ -118,7 +142,6 @@ Access settings via **Ctrl+,** or the toolbar.
 
 **Interface**
 - Automatically open last project on startup
-- Enable notifications
 - Enable system notifications
 - Enable achievements and trophies
 - Show file previews
@@ -126,8 +149,13 @@ Access settings via **Ctrl+,** or the toolbar.
 - Create separate PDF per image (instead of merging)
 - Use system theme
 
+**Themes**
+
+File Converter Pro ships with **Dark** and **Light** themes. The active theme follows your Windows setting by default, and you can toggle it anytime with **F2** or change it in **Settings → Themes**. No extra themes are bundled, but you can build your own: copy the `dark` or `light` folder from `styles/themes/` into `styles/custom_themes/`, rename it, edit the QSS files, and it shows up in the picker. You can also zip a theme folder, rename it to `.fctheme`, and import it. See [Themes](Themes) for the full guide.
+
 **Conversion**
 - Default quality: Standard quality / High quality / Low quality
+- **Image → ICO layer size**: when converting an image to a `.ico` file, choose the icon layer size: **Multi** (recommended, embeds several sizes so Windows picks the sharpest one) or a single fixed size (256x256, 128x128, 64x64, 48x48, 32x32, 16x16)
 
 ---
 
@@ -139,7 +167,7 @@ You can either create one TOML file per watch folder/task, or put all your confi
 
 <br/>
 
-> ![Automation tab](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/previews/automation.png)
+> ![Automation tab](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/automation.png)
 
 **Automation daemon**
 
@@ -255,4 +283,53 @@ The Template Manager lets you save reusable conversion configurations and apply 
 
 <br/>
 
-> ![Template Manager](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/previews/template.png)
+> ![Template Manager](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/template.png)
+
+<br/>
+
+## External Tools (Advanced)
+
+Some conversions rely on third-party command-line tools: **7-Zip** (compression), **ffmpeg** / **ffprobe** (audio, video), **Ghostscript** (PDF), **ImageMagick** (images), **LibreOffice** (office documents), **wkhtmltopdf** (HTML), and **pandoc** (document conversion).
+
+When a conversion needs one of these tools, the app looks for it automatically in this order:
+
+1. **System PATH** (a tool installed normally, e.g. via winget, is found first)
+2. **App-local folders** (see below)
+3. **Common system install locations** (e.g. `C:\Program Files\...`)
+4. **The config file** (see below)
+
+### Bundling a tool with the app
+
+If you ship the app to someone (or use a portable copy), drop the tool executables into one of the app-local folders and they are picked up without any configuration:
+
+| Tool | Install to (pick one) |
+|------|-----------------------|
+| ffmpeg | `<exe folder>\ffmpeg\ffmpeg.exe` or `<exe folder>\_internal\ffmpeg.exe` |
+| ffprobe | `<exe folder>\ffmpeg\ffprobe.exe` or `<exe folder>\_internal\ffprobe.exe` |
+| 7-Zip | `<exe folder>\7zip\7z.exe` or `%LOCALAPPDATA%\.file_converter_app\7zip\7z.exe` |
+
+`<exe folder>` is the folder containing `FCP.exe` after a one-folder build. The `_internal` folder and the per-user `%LOCALAPPDATA%\.file_converter_app` folder work the same way.
+
+### Forcing a specific tool path
+
+To override automatic detection for one or more tools, edit the config file:
+
+- Installed app: `<exe folder>\config\external_binaries.conf`
+- Portable / source: `config\external_binaries.conf` next to the app
+
+Fill in the full path to the executable, one per line:
+
+```ini
+[binaries]
+ffmpeg = C:\ffmpeg\bin\ffmpeg.exe
+ghostscript = D:\Tools\gs\bin\gswin64c.exe
+```
+
+Accepted value syntax:
+
+- Absolute paths: `C:\tools\ffmpeg.exe`
+- Environment variables: `%LOCALAPPDATA%\ffmpeg\ffmpeg.exe` or `$LOCALAPPDATA/ffmpeg/ffmpeg.exe`
+- Home shortcut: `~\ffmpeg\ffmpeg.exe`
+- Relative paths (resolved against the folder that contains the `config/` folder): `fake_dir\gs.exe`
+
+Leave a value empty to keep automatic detection for that tool. An advanced override for the whole config file location exists via the `FCP_EXTERNAL_BINARIES_CONF` environment variable (used for portable installs and testing).

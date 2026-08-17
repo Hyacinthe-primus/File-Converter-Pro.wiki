@@ -20,6 +20,8 @@ File Converter Pro/
 ├── quick_check.py                   # Companion build-verification tool (Tkinter)
 ├── daemon.py                        # Silent background daemon — watcher/scheduler tasks
 ├── qss_helpers.py                   # Shared QSS utilities
+├── external_binaries.py             # Centralized lookup of external tools (ffmpeg, Ghostscript…)
+├── theme_manager.py                 # Custom .fctheme theme handling (import, list, kind)
 │
 ├── app/
 │   ├── __init__.py                  # FadingMainWindow, FileConverterApp
@@ -30,14 +32,20 @@ File Converter Pro/
 │       ├── archive_engines.py
 │       ├── batch.py
 │       ├── compression.py
+│       ├── epub_optimizer.py
 │       ├── file_management.py
+│       ├── image_optimizer.py
 │       ├── image_to_pdf.py
+│       ├── media_optimizer.py
+│       ├── office_optimizer.py
 │       ├── optimization.py
 │       ├── panels.py
 │       ├── pdf_operations.py
+│       ├── pdf_optimizer.py
 │       ├── pdf_to_word.py
 │       ├── project_management.py
 │       ├── theme_language.py
+│       ├── web_optimizer.py
 │       └── word_to_pdf.py
 │
 ├── context_menu/
@@ -49,12 +57,20 @@ File Converter Pro/
 │   ├── __init__.py
 │   ├── converters.py                # AdvancedConverterEngine — all format pipelines
 │   ├── advanced_db.py               # SQLite DB for conversion stats
+│   ├── helpers.py                   # Shared conversion helpers (ConversionResult, dst builder)
 │   ├── html_inline.py               # HTML inline style processing
+│   ├── registry.py                  # Conversion type registry and dispatch table
 │   └── mixins/
 │       ├── __init__.py
 │       ├── document_converters.py
+│       ├── epub_renderers.py
+│       ├── html_renderers.py
 │       ├── image_converters.py
-│       └── media_converters.py
+│       ├── media_converters.py
+│       ├── office_com.py
+│       ├── pdf_renderers.py
+│       ├── pptx_native.py
+│       └── rtf_native.py
 │
 ├── achievements/
 │   ├── __init__.py
@@ -62,7 +78,7 @@ File Converter Pro/
 │   ├── achievements_manager.py      # Persistence and state management
 │   ├── achievements_ui.py           # Full achievements panel UI
 │   ├── achievements_popup.py        # Animated real-time unlock pop-up
-│   └── rank_popup.py               # Rank-up celebration dialog
+│   └── rank_popup.py                # Rank-up celebration dialog
 │
 ├── dialogs/
 │   ├── __init__.py
@@ -100,16 +116,27 @@ File Converter Pro/
 ├── automation/
 │   └── example_automation.toml      # TOML rule configs for watcher & scheduler tasks
 │
+├── config/
+│   └── external_binaries.conf       # Optional path overrides for external tools
+│
+│
 ├── tests/
 │   ├── conftest.py
+│   ├── test_achievements_db.py
+│   ├── test_achievements_isolation.py
+│   ├── test_architecture.py               # structural guards (mixins, i18n keys, QSS)
 │   ├── test_batch.py
 │   ├── test_compression.py
+│   ├── test_compression_fixes.py
 │   ├── test_converter_edge.py
+│   ├── test_converter_fallbacks.py
 │   ├── test_converters.py
 │   ├── test_dialogs.py
 │   ├── test_document_conversions.py
+│   ├── test_external_binaries.py
 │   ├── test_integration.py
 │   ├── test_mixins.py
+│   ├── test_project_tabs.py               # multi-project tab behavior + 5-tab limit
 │   ├── test_templates.py
 │   ├── test_translations.py
 │   └── test_utils.py
@@ -132,7 +159,7 @@ File Converter Pro/
 │       │   ├── templates.qss
 │       │   ├── terms.qss
 │       │   └── terms_html.css
-│       └── light/
+│       ├── light/
 │           ├── style.qss
 │           ├── advanced_conversions.qss
 │           ├── advanced_group.qss
@@ -143,6 +170,7 @@ File Converter Pro/
 │           ├── templates.qss
 │           ├── terms.qss
 │           └── terms_html.css
+│       └── custom_themes/           # Imported / bundled .fctheme themes (runtime-created)
 │
 ├── languages/
 │   ├── blank.lang
@@ -158,14 +186,10 @@ File Converter Pro/
 │   └── terms_conditions_{en,fr,it,ru,zh}.html
 │
 ├── LICENSE/
-│   ├── LICENSE.txt
-│   └── LICENSE_FR.txt
 │
 ├── fonts/
-│   ├── Celestia-Silence.ttf
-│   └── Inter-Regular.ttf
 │
-├── icons/                           # 27 format/app icons (.ico, .png)
+├── icons/                           # 25 format/app icons (.ico, .png)
 │
 ├── Assets/                          # 68 achievement/rank/event images (.png, .svg)
 │
@@ -174,23 +198,16 @@ File Converter Pro/
 ├── previews/                        # 15 screenshots/GIFs for README
 │
 ├── Output/
-│   └── FileConverterPro_Setup_v1.0.6.exe
+│   └── FileConverterPro_Setup_v1.0.7.exe
 │
 ├── build/                           # PyInstaller build intermediates
 ├── dist/
-│   └── File Converter Pro/
-│       └── File Converter Pro.exe   # Bundled executable + _internal/
-│
-├── .github/
-│   ├── FUNDING.yml
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md
-│   │   └── feature_request.md
-│   └── workflows/
-│       └── oosmetrics.yml
+│   └── FCP/
+│       └── FCP.exe                  # Bundled executable + _internal/
 │
 ├── pyproject.toml                   # Project metadata & dependencies
 ├── requirements.txt                 # Pinned dependencies
+├── requirements-dev.txt             # Dev/Build dependencies (pytest, PyInstaller)
 ├── build.ps1 / build_all.ps1        # Build scripts
 ├── build_installer.ps1              # Inno Setup build script
 ├── build_quick_check.ps1
@@ -201,13 +218,7 @@ File Converter Pro/
 │
 ├── icon.ico / icon.png              # App icons
 ├── manager_icon.ico                 # Manager icon
-├── installer_banner.bmp             # Installer banner
-├── achievements.db                  # Runtime DB (achievements)
-├── file_converter_advanced.db       # Runtime DB (conversion stats)
-├── file_converter_stats.db          # Runtime DB (general stats)
-├── file_converter_config.dat        # Encrypted config file
-├── file_converter_key.key           # Encryption key
-├── special_events.db                # Runtime DB (events)
+├── installer_banner.png             # Installer banner
 │
 ├── .gitignore
 ├── README.md
@@ -216,3 +227,4 @@ File Converter Pro/
 ├── CONTRIBUTING.md
 ├── COMMERCIAL_LICENSE.md
 └── LICENSE.md
+```
