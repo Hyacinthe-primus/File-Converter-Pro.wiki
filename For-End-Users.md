@@ -14,7 +14,7 @@ No Python, no terminal, no setup beyond running an installer or extracting a zip
 |-----------|------------|
 | **OS** | Windows 10 or Windows 11 (64-bit) |
 | **RAM** | 4 GB minimum / 8 GB recommended |
-| **Disk** | ~270 MB free |
+| **Disk** | ~225 MB free |
 | **Display** | 1280 × 720 or higher |
 | **Dependencies** | None (fully self-contained) |
 
@@ -37,7 +37,7 @@ Once installed, launch from the Start Menu or Desktop shortcut.
 
 ### Option B: Portable *(no install)*
 
-Download the portable `.zip` from the [Releases](https://github.com/Hyacinthe-primus/File_Converter_Pro/releases) page, extract it anywhere, and run `File Converter Pro.exe` directly.
+Download the portable `.zip` from the [Releases](https://github.com/Hyacinthe-primus/File_Converter_Pro/releases) page, extract it anywhere, and run `FCP.exe` directly.
 
 All settings, history, and achievements are stored in the same folder. Move the folder, everything moves with it.
 
@@ -111,7 +111,7 @@ The app makes **no outbound network calls** during conversions. Any flag is a fa
 
 **Portable version, add exclusion manually:**
 ```powershell
-Add-MpPreference -ExclusionPath "C:\Your\Folder\File Converter Pro"
+Add-MpPreference -ExclusionPath "C:\Your\Folder\FCP"
 ```
 
 **If you get "application control policy blocked this file":**
@@ -121,7 +121,7 @@ Add-MpPreference -ExclusionPath "C:\Your\Folder\File Converter Pro"
 Run this in a **PowerShell terminal as Administrator**, replacing the path with yours:
 
 ```powershell
-Get-ChildItem -Path "C:\Your\path\to\File Converter Pro" -Recurse | Unblock-File
+Get-ChildItem -Path "C:\Your\Folder\FCP" -Recurse | Unblock-File
 ```
 
 This removes the `Zone.Identifier` mark Windows adds to downloaded files, which can prevent DLLs from loading. Note: adding a Defender exclusion alone does **not** fix this. They are separate mechanisms.
@@ -130,6 +130,6 @@ This removes the `Zone.Identifier` mark Windows adds to downloaded files, which 
 
 ## Terminal Flash on Launch
 
-When you first launch `File Converter Pro.exe`, a **black terminal window may flash briefly** before disappearing.
+When you first launch `FCP.exe`, a **black terminal window may flash briefly** before disappearing.
 
 This is completely normal. It is caused by FFmpeg initializing. It runs no hidden scripts and makes no network calls. The GUI appears immediately after.
