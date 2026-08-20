@@ -19,6 +19,7 @@ File Converter Pro was designed, built, and maintained by **Prime Enterprises**.
 | [pdf2docx](https://github.com/ArtifexSoftware/pdf2docx) | PDF → DOCX conversion |
 | [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | PDF rendering & HTML export |
 | [pypdf](https://github.com/py-pdf/pypdf) | PDF manipulation |
+| [pikepdf](https://github.com/pikepdf/pikepdf) | PDF encryption & qpdf backend |
 | [WeasyPrint](https://weasyprint.org/) | HTML → PDF fallback |
 | [ReportLab](https://www.reportlab.com/) | Native PDF generation |
 | [pypandoc](https://github.com/JessicaTegner/pypandoc) | Pandoc bridge |
