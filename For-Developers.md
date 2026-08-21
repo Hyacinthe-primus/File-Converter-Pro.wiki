@@ -24,7 +24,7 @@ git clone https://github.com/Hyacinthe-primus/File_Converter_Pro.git
 cd File_Converter_Pro
 pip install -r requirements.txt
 pip install -r requirements-dev.txt             # Dev/Build dependencies
-python main.py
+python src/main.py
 ```
 
 ---
@@ -93,9 +93,9 @@ All external tools go through one centralized resolver (`external_binaries.py`).
 1. **system PATH** (`shutil.which`)
 2. **app-local directory** (files bundled next to the app, or installed into the app data folder)
 3. **common system install folders** (Windows, Linux, macOS locations, glob patterns included)
-4. **config file**: `config/external_binaries.conf`
+4. **config file**: `src/config/external_binaries.conf`
 
-The config file is optional; every key is empty by default, which keeps automatic detection untouched. To force a specific binary in a dev environment, edit `config/external_binaries.conf`:
+The config file is optional; every key is empty by default, which keeps automatic detection untouched. To force a specific binary in a dev environment, edit `src/config/external_binaries.conf`:
 
 ```ini
 [binaries]
@@ -110,7 +110,7 @@ Values support `%ENVVAR%` / `$ENVVAR` expansion, a `~` home shortcut, and relati
 ## Running in Dev Mode
 
 ```bash
-python main.py --help
+python src/main.py --help
 ```
 
 This prints all available flags (language, theme, context menu, achievement commands, etc.).
@@ -151,8 +151,8 @@ python -m pytest tests/ --tb=short
 
 `tests/test_architecture.py` guards cross-cutting invariants without launching the GUI:
 
-- **Translation key consistency**: every key in `languages/fr.json` must exist in every other language file, and any `translate_text("...")` literal that looks like a named key must exist in `fr.json`. New UI strings must be added to `fr.json` **and** all language files or these tests fail.
-- **Mixin composition**: every mixin in `app/mixins/` (plus `AppUIMixin` / `AppLogicMixin`) must be in the `FileConverterApp` MRO, and key methods (e.g. project-tab handling) must resolve.
+- **Translation key consistency**: every key in `src/languages/fr.json` must exist in every other language file, and any `translate_text("...")` literal that looks like a named key must exist in `fr.json`. New UI strings must be added to `fr.json` **and** all language files or these tests fail.
+- **Mixin composition**: every mixin in `src/app/mixins/` (plus `AppUIMixin` / `AppLogicMixin`) must be in the `FileConverterApp` MRO, and key methods (e.g. project-tab handling) must resolve.
 - **QSS object names**: every `setObjectName(...)` must have a `#selector` somewhere (theme QSS, another `.qss` file, or an inline/f-string stylesheet in code).
 
 ```bash
@@ -207,7 +207,7 @@ ruff check --select I001
 python -m py_compile file.py
 
 # Run the application
-python main.py
+python src/main.py
 
 # Check file size
 python -c "print(len(open('file.py').readlines()))"
@@ -229,7 +229,7 @@ winget install UPX.UPX
 ### 2. Build the main application
 
 ```powershell
-.\build.ps1
+.\packaging\build.ps1
 ```
 
 Runs PyInstaller with `build.spec` and produces `dist/FCP/` (onedir output).
@@ -237,13 +237,13 @@ Runs PyInstaller with `build.spec` and produces `dist/FCP/` (onedir output).
 ### 3. Build the Quick Check utility
 
 ```powershell
-.\build_quick_check.ps1
+.\packaging\build_quick_check.ps1
 ```
 
 ### 4. Package into an installer
 
 ```powershell
-.\build_installer.ps1
+.\packaging\build_installer.ps1
 ```
 
 Calls **Inno Setup** with `setup.iss` and produces `Output/FileConverterPro_Setup_<version>.exe`.
@@ -255,7 +255,7 @@ Calls **Inno Setup** with `setup.iss` and produces `Output/FileConverterPro_Setu
 > **Note:** The Quick Check utility is not included in this pipeline and must be built separately using `build_quick_check.ps1`.
 
 ```powershell
-.\build_all.ps1
+.\packaging\build_all.ps1
 ```
 
 ---

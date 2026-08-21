@@ -10,7 +10,7 @@ See [ROADMAP.md](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/mai
 - **Numbered file list**: files are displayed as `1. name_of_file` for a clear conversion order
 - **Merge success messages fixed**: `pdf_merge_success` / `word_merge_success` / `images_merged_success` templates now use plain `{time}` placeholders (crash-safe formatting)
 - **Custom themes**: import `.fctheme` themes from Settings.
-- **External binary config**: all external tools (ffmpeg, Ghostscript, ImageMagick…) now resolve through one centralized lookup. PATH → app-local → common dirs → `config/external_binaries.conf`
+- **External binary config**: all external tools (ffmpeg, Ghostscript, ImageMagick…) now resolve through one centralized lookup. PATH → app-local → common dirs → `src/config/external_binaries.conf`
 - **Automated test suite**: regression coverage for the external-binary resolver and the conversion engines
 
 **Upcoming highlights:**
