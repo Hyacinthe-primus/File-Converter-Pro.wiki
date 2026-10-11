@@ -1,6 +1,6 @@
 # Credits
 
-File Converter Pro was designed, built, and maintained by **Prime Enterprises**.
+File Converter Pro was designed, built, and maintained by **me and contributors**.
 
 ---
 

@@ -51,6 +51,7 @@ Installed automatically via `requirements.txt`:
 | `Pillow` | Image conversion engine |
 | `Pillow-avif-plugin` | AVIF format support |
 | `pillow-heif` | HEIC format support |
+| `scanlayer` | Images → searchable PDF via Tesseract OCR |
 | `rawpy` | RAW camera format decoding (DNG, CR2, NEF…) |
 | `psd-tools` | PSD reading |
 | `CairoSVG` | SVG rendering |
@@ -85,6 +86,7 @@ Auto-detected at runtime. No path configuration needed.
 | `MiKTeX` / `pdflatex` | LaTeX-based PDF rendering via Pandoc | [Download](https://miktex.org/download) |
 | `wkhtmltopdf` | HTML → PDF (pdfkit Strategy 1) | [Download](https://wkhtmltopdf.org/downloads.html) |
 | `soffice` (LibreOffice) | PPTX/XLSX → PDF fallback; PDF → DOCX fallback (batch) | [Download](https://www.libreoffice.org/download/download/) |
+| `tesseract` | OCR / images → searchable PDF (via `scanlayer`) | [Download](https://github.com/tesseract-ocr/tesseract/) |
 
 ### How binaries are located
 

@@ -48,8 +48,9 @@
 
 | Input | Output | Notes |
 |-------|--------|-------|
-| Image | PDF | Single image → PDF page |
-| Images | PDF (merged) | Multiple images combined into one PDF |
+| Image | PDF | Single image → PDF page (searchable via OCR, see below) |
+| Images | PDF (merged) | Multiple images combined into one PDF (searchable via OCR, see below) |
+| Image | Searchable PDF (OCR) | Single image → PDF with a selectable/searchable text layer via Tesseract |
 | Any image | PNG | EXIF preserved |
 | Any image | JPEG | Max quality, EXIF preserved |
 | Any image | JPG | |
@@ -67,6 +68,8 @@
 All image conversions use Pillow at maximum quality with EXIF metadata preserved.
 
 > **Image inputs** cover: `.jpg`, `.jpeg`, `.png`, `.bmp`, `.tiff`, `.tif`, `.webp`, `.gif`, `.heic`, `.heif`, `.jfif`, `.avif`, `.psd`, `.svg`, `.dng`, `.j2k`, `.jp2`, `.jpx`, plus RAW camera formats (`.cr2`, `.cr3`, `.nef`, `.arw`, `.orf`, `.rw2`, `.raf`).
+
+> **Images → PDF with OCR**: any image (or set of images) can be converted to a **searchable PDF**: a normal PDF plus a hidden, selectable text layer that makes the text searchable/copyable. OCR runs through the bundled **scanlayer** library on top of **Tesseract** (auto-detected at runtime). Enable it with the "Use OCR for images in PDFs" checkbox on the conversion panel; images that can't be recognized fall back to a plain image embed. See [How To Use](How-To-Use) for the settings.
 
 ---
 

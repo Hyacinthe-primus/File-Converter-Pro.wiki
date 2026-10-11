@@ -4,6 +4,7 @@ See [ROADMAP.md](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/mai
 
 **Recently shipped:**
 
+- **Searchable PDFs (OCR)**: images → PDF with a selectable/searchable text layer, powered by the bundled **scanlayer** library on top of **Tesseract**. Per-conversion OCR checkbox with plain-image fallback, and automatic/manual orientation. See [Supported Formats](Supported-Formats) and [How To Use](How-To-Use)
 - **Full 3×3 batch conversion**: any mix of DOCX / PDF / images → **PDF**, **DOCX**, or **PNG**, with per-input engine routing and reliable success/failure reporting
 - **PDF → DOCX cascade**: Word COM → LibreOffice CLI → native fitz fallback (text + tables + embedded images), fixing empty DOCX output for image-heavy PDFs
 - **Theme-aware merge dialogs**: the PDF and Word merge order dialogs now match the light/white theme (previously always dark-styled)

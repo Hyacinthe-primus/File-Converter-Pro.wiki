@@ -24,6 +24,24 @@
 
 ---
 
+## OCR: Images → Searchable PDF
+
+File Converter Pro can convert images into **searchable PDFs**: a normal PDF with a hidden text layer added by optical character recognition, so you can **select, copy and search** the text inside. This works through the bundled **scanlayer** library, which uses **Tesseract** (auto-detected at runtime, see [External Tools](#external-tools-advanced)).
+
+To use it:
+
+1. Add one or more images (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.tiff`, `.webp`, `.heic`, …)
+2. Tick **"Use OCR for images in PDFs"** on the conversion panel
+3. Click **Images → PDF**; the output is a searchable PDF
+
+OCR runs per image. If an image can't be recognized (no text found, or OCR fails), it is embedded as a plain image page instead of producing an empty text layer, so the conversion still succeeds.
+
+OCR applies to all three image→PDF modes: a **single image → PDF**, **multiple images merged into one PDF**, and **separate PDF per image** (when "Create separate PDF per image" is enabled). Orientation of the source can be handled automatically or forced (see below).
+
+> OCR needs Tesseract to be present. If it is not detected, scanlayer reports the missing dependency so you know what to install (see [External Tools](#external-tools-advanced)).
+
+---
+
 ## Batch Conversion
 
 1. Add your files - any mix of DOCX, PDF, images (plus TXT/RTF/XLSX/PPTX/HTML/EPUB)
@@ -156,6 +174,8 @@ File Converter Pro ships with **Dark** and **Light** themes. The active theme fo
 **Conversion**
 - Default quality: Standard quality / High quality / Low quality
 - **Image → ICO layer size**: when converting an image to a `.ico` file, choose the icon layer size: **Multi** (recommended, embeds several sizes so Windows picks the sharpest one) or a single fixed size (256x256, 128x128, 64x64, 48x48, 32x32, 16x16)
+- **Use OCR for images in PDFs**: when converting images to PDF, run OCR per image so the output is a searchable PDF. It is a per-conversion checkbox on the Images → PDF panel (off by default). Images that can't be recognized fall back to a plain image embed
+- **OCR orientation**: how the page is oriented before OCR runs: **None** (no rotation), **Automatic** (auto-detect, recommended), or a **manual angle in degrees** (type a number to override auto-detection)
 
 ---
 
@@ -163,7 +183,7 @@ File Converter Pro ships with **Dark** and **Light** themes. The active theme fo
 
 The Automation tab shows the current state of your watch folders and scheduled tasks. Configuration is done via TOML files in the `automation/` folder (click **Open automation/ folder** to open it directly). This folder is empty by default, you need to create your own TOML file(s).
 
-You can either create one TOML file per watch folder/task, or put all your configurations in a single file. An example covering both watch folders and scheduled tasks is available here: [example_automation.toml](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/automation/example_automation.toml).
+You can either create one TOML file per watch folder/task, or put all your configurations in a single file. An example covering both watch folders and scheduled tasks is available here: [example_automation.toml](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/src/automation/example_automation.toml).
 
 <br/>
 
@@ -289,7 +309,7 @@ The Template Manager lets you save reusable conversion configurations and apply 
 
 ## External Tools (Advanced)
 
-Some conversions rely on third-party command-line tools: **7-Zip** (compression), **ffmpeg** / **ffprobe** (audio, video), **Ghostscript** (PDF), **ImageMagick** (images), **LibreOffice** (office documents), **wkhtmltopdf** (HTML), and **pandoc** (document conversion).
+Some conversions rely on third-party command-line tools: **7-Zip** (compression), **ffmpeg** / **ffprobe** (audio, video), **Ghostscript** (PDF), **ImageMagick** (images), **LibreOffice** (office documents), **wkhtmltopdf** (HTML), **pandoc** (document conversion), and **Tesseract** (OCR / searchable PDFs).
 
 When a conversion needs one of these tools, the app looks for it automatically in this order:
 
@@ -323,6 +343,7 @@ Fill in the full path to the executable, one per line:
 [binaries]
 ffmpeg = C:\ffmpeg\bin\ffmpeg.exe
 ghostscript = D:\Tools\gs\bin\gswin64c.exe
+tesseract = C:\Program Files\Tesseract-OCR\tesseract.exe
 ```
 
 Accepted value syntax:
