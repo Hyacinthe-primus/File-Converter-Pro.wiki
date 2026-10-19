@@ -107,12 +107,15 @@ File Converter Pro/
 │   ├── templates/
 │   │   ├── __init__.py
 │   │   ├── create_template_dialog.py
+│   │   ├── frequent_configs.py         # Frequent-config tracking → auto templates
 │   │   ├── template_editor_dialog.py
 │   │   ├── template_manager.py
 │   │   └── templates.py
 │   │
 │   ├── utils/
 │   │   ├── __init__.py                 # SRC_DIR, resource_path(), get_icon_path()
+│   │   ├── image_formats.py            # Content-based image detection & HEIC/AVIF decoding
+│   │   ├── odf_preview.py              # Native ODT/ODS/ODP preview parsing
 │   │   └── translation_mixin.py
 │   │
 │   ├── automation/
@@ -124,7 +127,6 @@ File Converter Pro/
 │   ├── styles/
 │   │   └── themes/
 │   │       ├── buttons.qss
-│   │       ├── advanced_conversions_buttons.qss
 │   │       ├── history_calendar.qss
 │   │       ├── history_date.qss
 │   │       ├── window_card.qss
@@ -136,6 +138,7 @@ File Converter Pro/
 │   │       │   ├── dashboard.qss
 │   │       │   ├── lang_scroll.qss
 │   │       │   ├── scrollbar.qss
+│   │       │   ├── settings.qss
 │   │       │   ├── templates.qss
 │   │       │   ├── terms.qss
 │   │       │   └── terms_html.css
@@ -147,6 +150,7 @@ File Converter Pro/
 │   │       │   ├── dashboard.qss
 │   │       │   ├── lang_scroll.qss
 │   │       │   ├── scrollbar.qss
+│   │       │   ├── settings.qss
 │   │       │   ├── templates.qss
 │   │       │   ├── terms.qss
 │   │       │   └── terms_html.css
@@ -159,6 +163,7 @@ File Converter Pro/
 │   │   ├── fr.json
 │   │   ├── it.lang
 │   │   ├── ru.lang
+│   │   ├── tr.lang
 │   │   └── zh.lang
 │   │
 │   ├── legal/
@@ -189,26 +194,7 @@ File Converter Pro/
 │   ├── version_info.txt                # Version resource info
 │   └── installer_banner.png            # Installer banner image
 │
-├── tests/                              # Test suite (193 tests)
-│   ├── conftest.py
-│   ├── test_achievements_db.py
-│   ├── test_achievements_isolation.py
-│   ├── test_architecture.py
-│   ├── test_batch.py
-│   ├── test_compression.py
-│   ├── test_compression_fixes.py
-│   ├── test_converter_edge.py
-│   ├── test_converter_fallbacks.py
-│   ├── test_converters.py
-│   ├── test_dialogs.py
-│   ├── test_document_conversions.py
-│   ├── test_external_binaries.py
-│   ├── test_integration.py
-│   ├── test_mixins.py
-│   ├── test_project_tabs.py
-│   ├── test_templates.py
-│   ├── test_translations.py
-│   └── test_utils.py
+├── tests/                              # Test suite (350 tests; modules listed in the folder)
 │
 ├── previews/                           # 16 screenshots/GIFs for README
 │

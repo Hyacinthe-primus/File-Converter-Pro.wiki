@@ -22,6 +22,12 @@
 | HTML | PDF | pdfkit (wkhtmltopdf) → WeasyPrint → ReportLab |
 | PDF | HTML | PyMuPDF dict-mode (flow layout, base64-embedded images) |
 | EPUB | PDF | pypandoc → spine-order native (images embedded) |
+| ODT | DOCX | Word COM → LibreOffice CLI → native (zip/XML) |
+| ODT | PDF | Word COM → LibreOffice CLI → native (zip/XML) |
+| ODS | XLSX | LibreOffice CLI → native (zip/XML) |
+| ODS | PDF | Excel COM → LibreOffice CLI → native (zip/XML) |
+| ODP | PPTX | LibreOffice CLI → native (zip/XML) |
+| ODP | PDF | PowerPoint COM → LibreOffice CLI → native (zip/XML) |
 | PDF + PDF | Merged PDF | Merge with sort order: current / name A→Z, Z→A / number ↑, ↓ / date oldest, newest first |
 | DOCX + DOCX | Merged DOCX | Merge with the same sort orders as PDFs |
 
@@ -42,6 +48,8 @@
 
 > **PDF optimization / compression** (in-app feature) is powered by Ghostscript when available, with an internal fallback otherwise.
 
+> **Document inputs** also cover: `.odt` (OpenDocument Text), `.ods` (OpenDocument Spreadsheet), `.odp` (OpenDocument Presentation).
+
 ---
 
 ## Images
@@ -59,7 +67,7 @@
 | Any image | HEIC | via `pillow-heif` |
 | Any image | TIFF | |
 | Any image | PSD | via `psd-tools` or ImageMagick |
-| Any image | SVG | |
+| Any image | SVG | via VTracer |
 | Any image | AVIF | via `Pillow-avif-plugin` |
 | Any image | J2K | |
 | Any image | DNG | via `rawpy` and ImageMagick |
@@ -68,6 +76,8 @@
 All image conversions use Pillow at maximum quality with EXIF metadata preserved.
 
 > **Image inputs** cover: `.jpg`, `.jpeg`, `.png`, `.bmp`, `.tiff`, `.tif`, `.webp`, `.gif`, `.heic`, `.heif`, `.jfif`, `.avif`, `.psd`, `.svg`, `.dng`, `.j2k`, `.jp2`, `.jpx`, plus RAW camera formats (`.cr2`, `.cr3`, `.nef`, `.arw`, `.orf`, `.rw2`, `.raf`).
+>
+> Image formats are detected by **content**, not just by extension: HEIC/AVIF photos saved as `.png` or `.jpg` are still decoded correctly.
 
 > **Images → PDF with OCR**: any image (or set of images) can be converted to a **searchable PDF**: a normal PDF plus a hidden, selectable text layer that makes the text searchable/copyable. OCR runs through the bundled **scanlayer** library on top of **Tesseract** (auto-detected at runtime). Enable it with the "Use OCR for images in PDFs" checkbox on the conversion panel; images that can't be recognized fall back to a plain image embed. See [How To Use](How-To-Use) for the settings.
 

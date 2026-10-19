@@ -1,12 +1,13 @@
 # Internationalization
 
-File Converter Pro ships with **French** and **English** as built-in translations (`languages/fr.json`, `languages/en.json`). Five more files are bundled in the `languages/` folder and auto-loaded on startup:
+File Converter Pro ships with **French** and **English** as built-in translations (`languages/fr.json`, `languages/en.json`). Six more files are bundled in the `languages/` folder and auto-loaded on startup:
 
 | File | Language |
 |------|----------|
 | `zh.lang` | 🇨🇳 简体中文 (Chinese) |
 | `ru.lang` | 🇷🇺 Русский (Russian) |
 | `it.lang` | 🇮🇹 Italiano (Italian) |
+| `tr.lang` | 🇹🇷 Türkçe (Turkish) |
 | `en-revisited.lang` | 🇬🇧 English (Revisited) |
 | `blank.lang` | "My Language" (empty template for translators) |
 

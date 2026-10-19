@@ -18,8 +18,7 @@ styles/
     ├── buttons.qss                 # Shared, applies to every theme
     ├── window_card.qss
     ├── history_calendar.qss
-    ├── history_date.qss
-    └── advanced_conversions_buttons.qss
+    └── history_date.qss
 ```
 
 The `.qss` files that sit directly inside `styles/themes/` are theme-independent: they apply everywhere and should normally be left alone.
@@ -39,12 +38,13 @@ styles/
         ├── dashboard.qss
         ├── lang_scroll.qss
         ├── scrollbar.qss
+        ├── settings.qss
         ├── templates.qss
         ├── terms.qss
         └── terms_html.css
 ```
 
-Every custom theme must contain the ten stylesheets above. A `metadata.ini` is strongly recommended so the theme picker shows a proper name, author and dark/light kind.
+Every custom theme must contain the stylesheets above. A `metadata.ini` is strongly recommended so the theme picker shows a proper name, author and dark/light kind. Custom themes automatically apply to the Advanced Conversions dialog — no restart needed.
 
 ---
 
@@ -99,6 +99,7 @@ preview = preview.png
 | `dashboard.qss` | Statistics dashboard |
 | `lang_scroll.qss` | Language picker scroll area |
 | `scrollbar.qss` | Scrollbar appearance |
+| `settings.qss` | Settings dialog (language/theme lists, buttons, hints) |
 | `templates.qss` | Template Manager |
 | `terms.qss` | Terms of Use and Privacy dialogs |
 | `terms_html.css` | HTML content inside Terms/Privacy dialogs |
@@ -119,7 +120,7 @@ There are two ways to add a custom theme.
 
 Then import it from **Settings → Themes → Import**, pick the `.fctheme` file, and the theme is installed automatically.
 
-> The archive must contain `metadata.ini` and all ten required stylesheets. If a file is missing, the import is rejected and the app tells you which one.
+> The archive must contain `metadata.ini` and all eleven required stylesheets. If a file is missing, the import is rejected and the app tells you which one.
 
 ---
 

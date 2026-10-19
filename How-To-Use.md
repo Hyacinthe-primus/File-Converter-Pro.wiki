@@ -44,7 +44,7 @@ OCR applies to all three image→PDF modes: a **single image → PDF**, **multip
 
 ## Batch Conversion
 
-1. Add your files - any mix of DOCX, PDF, images (plus TXT/RTF/XLSX/PPTX/HTML/EPUB)
+1. Add your files - any mix of DOCX, PDF, images (plus TXT/RTF/XLSX/PPTX/HTML/EPUB/ODT/ODS/ODP)
 2. Click **Batch Convert**
 3. Choose the target format: **PDF**, **DOCX**, or **PNG**
 4. Pick the destination folder
@@ -166,10 +166,13 @@ Access settings via **Ctrl+,** or the toolbar.
 - Show dashboard on startup
 - Create separate PDF per image (instead of merging)
 - Use system theme
+- Save frequent configurations automatically (creates `[Auto]` templates after batch conversions)
+- Clean temporary files automatically (on app close and at batch start)
+- Create backup before conversion (`.bak` copy via `shutil.copy2`)
 
 **Themes**
 
-File Converter Pro ships with **Dark** and **Light** themes. The active theme follows your Windows setting by default, and you can toggle it anytime with **F2** or change it in **Settings → Themes**. No extra themes are bundled, but you can build your own: copy the `dark` or `light` folder from `styles/themes/` into `styles/custom_themes/`, rename it, edit the QSS files, and it shows up in the picker. You can also zip a theme folder, rename it to `.fctheme`, and import it. See [Themes](Themes) for the full guide.
+File Converter Pro ships with **Dark** and **Light** themes. The active theme follows your Windows setting by default, and you can toggle it anytime with **F2** or change it in **Settings → Themes**. Custom themes are fully supported across all dialogs including Advanced Conversions — the dialog listens to theme changes and re-applies styles instantly. To create your own theme: copy the `dark` or `light` folder from `styles/themes/` into `styles/custom_themes/`, rename it, edit the QSS files, and it shows up in the picker. You can also zip a theme folder, rename it to `.fctheme`, and import it. See [Themes](Themes) for the full guide.
 
 **Conversion**
 - Default quality: Standard quality / High quality / Low quality
@@ -293,6 +296,7 @@ Want to add your own language? File Converter Pro supports community translation
 The Template Manager lets you save reusable conversion configurations and apply them whenever you need them.
 
 - **Create** a new template from scratch, or **Create from current settings** to save your current conversion options as a template
+- **Frequent configurations**: configurations you reuse often are promoted to `[Auto]` templates automatically (disable this in Settings)
 - Each template stores its type (e.g. PDF to Word Conversion), creation date, last used date, and its specific configuration (e.g. conversion mode)
 - **Set as default template** to automatically apply it for that conversion type
 - **Apply this template** to use it on your current selection
