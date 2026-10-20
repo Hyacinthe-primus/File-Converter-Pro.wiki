@@ -313,7 +313,7 @@ The Template Manager lets you save reusable conversion configurations and apply 
 
 ## External Tools (Advanced)
 
-Some conversions rely on third-party command-line tools: **7-Zip** (compression), **ffmpeg** / **ffprobe** (audio, video), **Ghostscript** (PDF), **ImageMagick** (images), **LibreOffice** (office documents), **wkhtmltopdf** (HTML), **pandoc** (document conversion), and **Tesseract** (OCR / searchable PDFs).
+Some conversions rely on third-party command-line tools: **7-Zip** (compression), **ffmpeg** / **ffprobe** (audio, video), **Ghostscript** (PDF), **ImageMagick** (images), **LibreOffice** (office documents), **wkhtmltopdf** (HTML), **pandoc** (document conversion), and **Tesseract** (OCR / searchable PDFs, used through the bundled **scanlayer** library).
 
 When a conversion needs one of these tools, the app looks for it automatically in this order:
 

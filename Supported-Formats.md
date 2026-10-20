@@ -58,7 +58,7 @@
 |-------|--------|-------|
 | Image | PDF | Single image → PDF page (searchable via OCR, see below) |
 | Images | PDF (merged) | Multiple images combined into one PDF (searchable via OCR, see below) |
-| Image | Searchable PDF (OCR) | Single image → PDF with a selectable/searchable text layer via Tesseract |
+| Image | Searchable PDF (OCR) | Single image → PDF with a selectable/searchable text layer via **scanlayer** (Tesseract) |
 | Any image | PNG | EXIF preserved |
 | Any image | JPEG | Max quality, EXIF preserved |
 | Any image | JPG | |

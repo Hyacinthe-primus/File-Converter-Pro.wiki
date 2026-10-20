@@ -71,7 +71,7 @@ File Converter Pro works out of the box with zero dependencies. Every conversion
 | **MiKTeX** | Enables Pandoc's LaTeX pipeline for best typographic output. Install alongside Pandoc. | [Download](https://miktex.org/download) |
 | **wkhtmltopdf** | Best HTML → PDF rendering (full CSS, fonts, local images). | [Download](https://wkhtmltopdf.org/downloads.html) |
 | **Ghostscript** | Better PDF optimization / compression (smaller files). | [Download](https://ghostscript.com/releases/gsdnld.html) |
-| **Tesseract** | OCR engine for converting images into **searchable PDFs** (selectable/copyable text). Optional, images still convert to plain PDFs without it. | [Download](https://github.com/tesseract-ocr/tesseract) |
+| **Tesseract** | OCR engine used by the bundled **scanlayer** library to convert images into **searchable PDFs** (selectable/copyable text). Optional, images still convert to plain PDFs without it. | [Download](https://github.com/tesseract-ocr/tesseract) |
 | **ImageMagick** | Fallback engine for PSD conversion. | [Download](https://imagemagick.org/script/download.php) |
 
 **Quality tiers at a glance:**

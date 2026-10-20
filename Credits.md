@@ -33,6 +33,7 @@ File Converter Pro was designed, built, and maintained by **me and contributors*
 | [psd-tools](https://github.com/psd-tools/psd-tools) | PSD reading |
 | [CairoSVG](https://cairosvg.org/) | SVG rendering |
 | [ebooklib](https://github.com/aerkalov/ebooklib) | EPUB reading |
+| [scanlayer](https://github.com/Hyacinthe-primus/scanlayer) | OCR / searchable PDF generation (on top of Tesseract) |
 | [Matplotlib](https://matplotlib.org/) | Statistics charts |
 | [cryptography](https://cryptography.io/) | Encrypted settings |
 | [APScheduler](https://apscheduler.readthedocs.io/) | Scheduled tasks |

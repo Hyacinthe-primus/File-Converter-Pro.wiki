@@ -51,7 +51,7 @@ Installed automatically via `requirements.txt`:
 | `Pillow` | Image conversion engine |
 | `Pillow-avif-plugin` | AVIF format support |
 | `pillow-heif` | HEIC format support |
-| `scanlayer` | Images → searchable PDF via Tesseract OCR |
+| [`scanlayer`](https://github.com/Hyacinthe-primus/scanlayer) | Bundled OCR engine for images → searchable PDF (uses Tesseract) |
 | `rawpy` | RAW camera format decoding (DNG, CR2, NEF…) |
 | `psd-tools` | PSD reading |
 | `CairoSVG` | SVG rendering |
