@@ -139,9 +139,11 @@ File Converter Pro/
 │   │       │   ├── lang_scroll.qss
 │   │       │   ├── scrollbar.qss
 │   │       │   ├── settings.qss
+│   │       │   ├── splash.qss
 │   │       │   ├── templates.qss
 │   │       │   ├── terms.qss
-│   │       │   └── terms_html.css
+│   │       │   ├── terms_html.css
+│   │       │   └── window_card.qss
 │   │       ├── light/
 │   │       │   ├── style.qss
 │   │       │   ├── advanced_conversions.qss
@@ -151,9 +153,11 @@ File Converter Pro/
 │   │       │   ├── lang_scroll.qss
 │   │       │   ├── scrollbar.qss
 │   │       │   ├── settings.qss
+│   │       │   ├── splash.qss
 │   │       │   ├── templates.qss
 │   │       │   ├── terms.qss
-│   │       │   └── terms_html.css
+│   │       │   ├── terms_html.css
+│   │       │   └── window_card.qss
 │   │       └── custom_themes/          # Imported / bundled .fctheme themes (runtime-created)
 │   │
 │   ├── languages/

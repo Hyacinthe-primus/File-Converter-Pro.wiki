@@ -172,7 +172,7 @@ Access settings via **Ctrl+,** or the toolbar.
 
 **Themes**
 
-File Converter Pro ships with **Dark** and **Light** themes. The active theme follows your Windows setting by default, and you can toggle it anytime with **F2** or change it in **Settings → Themes**. Custom themes are fully supported across all dialogs including Advanced Conversions — the dialog listens to theme changes and re-applies styles instantly. To create your own theme: copy the `dark` or `light` folder from `styles/themes/` into `styles/custom_themes/`, rename it, edit the QSS files, and it shows up in the picker. You can also zip a theme folder, rename it to `.fctheme`, and import it. See [Themes](Themes) for the full guide.
+File Converter Pro ships with **Dark** and **Light** themes. The active theme follows your Windows setting by default, and you can toggle it anytime with **F2** or change it in **Settings → Themes**. Custom themes are fully supported across all dialogs including Advanced Conversions; the dialog listens to theme changes and re-applies styles instantly. Browse ready-made themes in the [FCP Themes repository](https://github.com/Hyacinthe-primus/FCP-themes), or build your own from its starter template. You can also zip a theme folder, rename it to `.fctheme`, and import it. See [Themes](Themes) for the full guide.
 
 **Conversion**
 - Default quality: Standard quality / High quality / Low quality

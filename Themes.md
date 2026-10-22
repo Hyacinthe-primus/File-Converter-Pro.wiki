@@ -2,7 +2,7 @@
 
 File Converter Pro ships with two built-in themes, **Dark** and **Light**. The active theme follows your Windows setting by default (toggle it anytime with **F2**, or override it in **Settings → Themes**).
 
-The application does not bundle extra themes, but you can create your own. A theme is just a folder of stylesheets, so anyone can build one without compiling anything.
+The application does not bundle extra themes, but you can install community themes or create your own. A theme is just a folder of stylesheets, so anyone can build one without compiling anything. Ready-made themes, a complete starter template and contribution guidelines live in the [FCP Themes repository](https://github.com/Hyacinthe-primus/FCP-themes).
 
 ---
 
@@ -41,25 +41,26 @@ styles/
         ├── settings.qss
         ├── templates.qss
         ├── terms.qss
-        └── terms_html.css
+        ├── terms_html.css
+        ├── splash.qss             # Optional - splash screen
+        └── window_card.qss        # Optional - Quick Convert window
 ```
 
-Every custom theme must contain the stylesheets above. A `metadata.ini` is strongly recommended so the theme picker shows a proper name, author and dark/light kind. Custom themes automatically apply to the Advanced Conversions dialog — no restart needed.
+Every custom theme must contain the eleven required stylesheets above. A `metadata.ini` is strongly recommended so the theme picker shows a proper name, author and dark/light kind. Custom themes automatically apply to the Advanced Conversions dialog; no restart is needed. `splash.qss` and `window_card.qss` are optional: when missing, the app uses the dark/light version matching the theme's `kind`.
+
+---
+
+## Community themes
+
+Browse and download ready-made themes from the [FCP Themes repository](https://github.com/Hyacinthe-primus/FCP-themes). Every `.fctheme` file there installs through **Settings → Themes → Install a theme (.fctheme)**.
+
+Use that repository's issue tracker for theme requests or problems with a published theme.
 
 ---
 
 ## Create your own theme
 
-1. **Close the app.**
-2. Open `styles/themes/` inside your File Converter Pro installation.
-3. Copy the `dark` or `light` folder, whichever is closest to what you want.
-4. Paste the copy into `styles/custom_themes/` and rename it to your theme name, for example `Ocean`.
-5. Add a `metadata.ini` (see below).
-6. Open `style.qss` in a text editor. This is the main file: it styles the window, buttons, inputs, group boxes, dialogs and tooltips.
-7. Relaunch the app, open **Settings → Themes** and select your theme. It applies instantly.
-8. Tweak, relaunch, repeat until you are happy.
-
-> Start from `dark` if your theme is dark, or from `light` if it is light. That way you only change the colors and details you care about.
+The [FCP Themes repository](https://github.com/Hyacinthe-primus/FCP-themes) has a complete starter template and full step-by-step instructions in its [CONTRIBUTING.md](https://github.com/Hyacinthe-primus/FCP-themes/blob/main/CONTRIBUTING.md). Start there instead of copying files from the app.
 
 ---
 
@@ -103,6 +104,8 @@ preview = preview.png
 | `templates.qss` | Template Manager |
 | `terms.qss` | Terms of Use and Privacy dialogs |
 | `terms_html.css` | HTML content inside Terms/Privacy dialogs |
+| `splash.qss` *(optional)* | Startup splash screen |
+| `window_card.qss` *(optional)* | Quick Convert window from the Windows context menu |
 
 ---
 
@@ -126,7 +129,9 @@ Then import it from **Settings → Themes → Import**, pick the `.fctheme` file
 
 ## Sharing a theme
 
-Share the `.fctheme` file with a friend. They import it from **Settings → Themes → Import** and it appears in their theme picker, no installation steps needed.
+Share the `.fctheme` file with a friend. They import it from **Settings → Themes → Install a theme (.fctheme)** and it appears in their theme picker, no installation steps needed.
+
+To publish a theme for everyone, submit it to the [FCP Themes repository](https://github.com/Hyacinthe-primus/FCP-themes) following its [CONTRIBUTING.md](https://github.com/Hyacinthe-primus/FCP-themes/blob/main/CONTRIBUTING.md). Once merged, the repository builds the `.fctheme` and adds it to the gallery.
 
 ---
 
@@ -161,6 +166,6 @@ QPushButton {
 ## Tips
 
 - **Know your CSS first**: themes are written in Qt QSS, a CSS-like language. Basic CSS knowledge (or experience with Qt style sheets) is required to understand what each rule does, so you do not mess up the shared files. Start small: change one color at a time instead of editing everything at once.
-- **Keep a backup**: copy the built-in `dark` or `light` folder elsewhere before editing, so you can always start fresh.
+- **Keep a backup**: copy `themes/theme_template` from the FCP Themes repository (or the built-in `dark`/`light` folder) elsewhere before editing, so you can always start fresh.
 - **One change at a time**: edit a single color, relaunch, and check. It is much easier to debug than rewriting everything at once.
 - **Test both lists**: dashboard and templates have their own files; do not forget to check them if your theme looks fine in the main window but off in those panels.
