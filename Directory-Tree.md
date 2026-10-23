@@ -101,6 +101,7 @@ File Converter Pro/
 │   │
 │   ├── tasks/
 │   │   ├── __init__.py                 # Automation engine: Watch Folders & Scheduled Tasks
+│   │   ├── ocr_helpers.py              # Headless OCR/searchable-PDF helpers for automation
 │   │   ├── watcher.py                  # Folder watcher — monitors paths for new files
 │   │   └── scheduler.py               # Task scheduler — triggers conversions on interval/time
 │   │
@@ -116,6 +117,7 @@ File Converter Pro/
 │   │   ├── __init__.py                 # SRC_DIR, resource_path(), get_icon_path()
 │   │   ├── image_formats.py            # Content-based image detection & HEIC/AVIF decoding
 │   │   ├── odf_preview.py              # Native ODT/ODS/ODP preview parsing
+│   │   ├── tesseract_console.py        # Hide tesseract.exe console windows (Windows)
 │   │   └── translation_mixin.py
 │   │
 │   ├── automation/

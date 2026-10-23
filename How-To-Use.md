@@ -36,7 +36,7 @@ To use it:
 
 OCR runs per image. If an image can't be recognized (no text found, or OCR fails), it is embedded as a plain image page instead of producing an empty text layer, so the conversion still succeeds.
 
-OCR applies to all three image→PDF modes: a **single image → PDF**, **multiple images merged into one PDF**, and **separate PDF per image** (when "Create separate PDF per image" is enabled). Orientation of the source can be handled automatically or forced (see below).
+OCR applies to all three image→PDF modes: a **single image → PDF**, **multiple images merged into one PDF**, and **separate PDF per image** (when "Create separate PDF per image" is enabled). Orientation of the source can be handled automatically or forced (see below). Watch folders and scheduled tasks can use the same engine by adding `ocr = true` (see [Automation](#automation)).
 
 > OCR needs Tesseract to be present. If it is not detected, scanlayer reports the missing dependency so you know what to install (see [External Tools](#external-tools-advanced)).
 
@@ -211,6 +211,7 @@ output_dir       = "C:/Users/User/Desktop/Converted"
 enabled          = true    # set to false to disable without deleting the config
 recursive        = false   # set to true to also watch sub-folders
 convert_existing = false   # convert files already present on startup
+ocr              = false   # set to true to OCR image -> PDF rules into searchable PDFs
 
   [watch_folders.inbox.rules]
   png  = ["pdf", "webp"]  # multiple output formats
@@ -220,6 +221,8 @@ convert_existing = false   # convert files already present on startup
 ```
 
 Each entry under `[watch_folders]` is a named folder you define. The `rules` section maps input formats to one or more output formats.
+
+Add `ocr = true` to a watch folder or scheduled task to make its image -> PDF rules produce searchable PDFs, using the same orientation as the OCR setting in the app. Images where OCR finds no text are embedded as plain PDF pages instead, so a conversion never fails because of OCR. This also applies when merging images into a single PDF.
 
 ---
 
