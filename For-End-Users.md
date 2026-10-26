@@ -4,7 +4,7 @@ No Python, no terminal, no setup beyond running an installer or extracting a zip
 
 > **Note:** FFmpeg is bundled with the app, so audio/video conversions work out of the box. If the app ever runs without it (e.g. when launched from source), it will show you the download command.
 
-> ![Main window — dark mode, file list, conversion options](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_main.png)
+> ![Main window - dark mode, file list, conversion options](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_main.png)
 
 ---
 
@@ -74,30 +74,7 @@ File Converter Pro works out of the box with zero dependencies. Every conversion
 | **Tesseract** | OCR engine used by the bundled **scanlayer** library to convert images into **searchable PDFs** (selectable/copyable text). Optional, images still convert to plain PDFs without it. | [Download](https://github.com/tesseract-ocr/tesseract) |
 | **ImageMagick** | Fallback engine for PSD conversion. | [Download](https://imagemagick.org/script/download.php) |
 
-**Quality tiers at a glance:**
-
-```
-PPTX → PDF:   PowerPoint COM  ›  LibreOffice CLI  ›  python-pptx + ReportLab
-XLSX → PDF:   Excel COM       ›  LibreOffice CLI  ›  ReportLab native
-TXT  → PDF:   ReportLab       ›  pypandoc  (needs Pandoc + MiKTeX for LaTeX output)
-HTML → PDF:   wkhtmltopdf     ›  WeasyPrint        ›  ReportLab
-RTF  → DOCX:  Word COM        ›  pypandoc          ›  striprtf + python-docx
-PDF  → DOCX:  Word COM        ›  LibreOffice CLI   ›  native fitz (text + tables + images)
-```
-
----
-
-## Batch Conversion
-
-Convert an entire file list at once into a single target format:
-
-- Add any mix of DOCX, PDF, image (and TXT/RTF/XLSX/PPTX/HTML/EPUB) files
-- Click **Batch Convert** and pick **PDF**, **DOCX**, or **PNG**
-- Each input is routed through the best available engine (same quality tiers as single conversions)
-- Results are saved to a destination folder of your choice, and the progress bar tracks the batch
-- The file list shows entries as numbered items (`1. name_of_file`) so the order is always clear
-
-> PDF → DOCX batch conversions follow **Word COM → LibreOffice → native fallback**, so even PDFs full of images (or oversized pages that Word refuses) still produce a DOCX that contains the embedded images and tables.
+Engine chains for each conversion are listed on [Supported Formats](Supported-Formats).
 
 ---
 
@@ -126,11 +103,3 @@ Get-ChildItem -Path "C:\Your\Folder\FCP" -Recurse | Unblock-File
 ```
 
 This removes the `Zone.Identifier` mark Windows adds to downloaded files, which can prevent DLLs from loading. Note: adding a Defender exclusion alone does **not** fix this. They are separate mechanisms.
-
----
-
-## Terminal Flash on Launch
-
-When you first launch `FCP.exe`, a **black terminal window may flash briefly** before disappearing.
-
-This is completely normal. It is caused by FFmpeg initializing. It runs no hidden scripts and makes no network calls. The GUI appears immediately after.

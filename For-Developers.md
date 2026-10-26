@@ -31,81 +31,15 @@ python src/main.py
 
 ## Key Python Dependencies
 
-Installed automatically via `requirements.txt`:
-
-| Package | Role |
-|---------|------|
-| `PySide6` | UI framework (Qt6 bindings) |
-| `pdf2docx` | PDF → DOCX layout-preserving pipeline |
-| `pymupdf` (`fitz`) | PDF rendering and HTML export |
-| `pypdf` | Core PDF manipulation |
-| `pdfkit` | HTML → PDF via wkhtmltopdf |
-| `weasyprint` | HTML → PDF fallback |
-| `reportlab` | Native PDF generation fallback |
-| `pypandoc` | Pandoc bridge (TXT/RTF/EPUB → PDF/DOCX) |
-| `python-docx` | DOCX creation and editing |
-| `docx2pdf` | DOCX → PDF via Word COM |
-| `docxcompose` | DOCX merging |
-| `python-pptx` | PPTX reading and rendering |
-| `openpyxl` | XLSX reading and conversion |
-| `Pillow` | Image conversion engine |
-| `Pillow-avif-plugin` | AVIF format support |
-| `pillow-heif` | HEIC format support |
-| [`scanlayer`](https://github.com/Hyacinthe-primus/scanlayer) | Bundled OCR engine for images → searchable PDF (uses Tesseract) |
-| `rawpy` | RAW camera format decoding (DNG, CR2, NEF…) |
-| `psd-tools` | PSD reading |
-| `CairoSVG` | SVG rendering |
-| `ebooklib` | EPUB reading |
-| `striprtf` | RTF text extraction fallback |
-| `matplotlib` | Statistics dashboard charts |
-| `cryptography` | Fernet-encrypted config storage |
-| `ffmpeg-python` | ffmpeg command wrapper |
-| `playsound3` | Notification / completion sounds |
-| `pyzipper` | Encrypted ZIP archives |
-| `numpy` / `lxml` | Numeric & XML helpers |
-| `rich` | Terminal CLI output |
-| `watchdog` | Watch-folder monitoring |
-| `APScheduler` | Scheduled-task engine |
-| `comtypes` | Windows COM automation (Office/PowerPoint/Excel) |
-| `winotify` / `pywin32` | Windows notifications |
-
-> `comtypes` is Windows-only. It gracefully no-ops on machines without Office installed.
+Everything is installed by `requirements.txt`; see [Credits](Credits) for the full library list and what each package does. `comtypes` is Windows-only and no-ops on machines without Office.
 
 ---
 
 ## Optional External Binaries
 
-Auto-detected at runtime. No path configuration needed.
+Auto-detected at runtime; see [Optional Tools](For-End-Users#optional-tools) for install links and what each tool unlocks. In a source run the expected executables are `ffmpeg` / `ffprobe`, `gswin64c`, `magick`, `pandoc`, `pdflatex`, `wkhtmltopdf`, `soffice`, and `tesseract`.
 
-| Binary | Used for | Install |
-|--------|---------|---------|
-| `ffmpeg` / `ffprobe` | All audio and video conversions | Bundled in the compiled exe. For dev: [ffmpeg.org](https://ffmpeg.org/download.html) or `winget install ffmpeg` |
-| `ghostscript` | PDF optimization / compression | [Download](https://ghostscript.com/releases/gsdnld.html) or `winget install ghostscript` |
-| `magick` (ImageMagick) | PSD conversion fallback | [Download](https://imagemagick.org/script/download.php) or `winget install ImageMagick` |
-| `pandoc` | High-quality TXT/RTF/EPUB → PDF/DOCX | [Download](https://pandoc.org/installing.html) |
-| `MiKTeX` / `pdflatex` | LaTeX-based PDF rendering via Pandoc | [Download](https://miktex.org/download) |
-| `wkhtmltopdf` | HTML → PDF (pdfkit Strategy 1) | [Download](https://wkhtmltopdf.org/downloads.html) |
-| `soffice` (LibreOffice) | PPTX/XLSX → PDF fallback; PDF → DOCX fallback (batch) | [Download](https://www.libreoffice.org/download/download/) |
-| `tesseract` | OCR / images → searchable PDF (via `scanlayer`) | [Download](https://github.com/tesseract-ocr/tesseract/) |
-
-### How binaries are located
-
-All external tools go through one centralized resolver (`external_binaries.py`). For each tool the lookup order is:
-
-1. **system PATH** (`shutil.which`)
-2. **app-local directory** (files bundled next to the app, or installed into the app data folder)
-3. **common system install folders** (Windows, Linux, macOS locations, glob patterns included)
-4. **config file**: `src/config/external_binaries.conf`
-
-The config file is optional; every key is empty by default, which keeps automatic detection untouched. To force a specific binary in a dev environment, edit `src/config/external_binaries.conf`:
-
-```ini
-[binaries]
-ffmpeg = C:\tools\ffmpeg\bin\ffmpeg.exe
-ghostscript = C:\Program Files\gs\gs10.07.1\bin\gswin64c.exe
-```
-
-Values support `%ENVVAR%` / `$ENVVAR` expansion, a `~` home shortcut, and relative paths (resolved against the folder that contains the `config/` folder). An alternate config file can be forced with the `FCP_EXTERNAL_BINARIES_CONF` environment variable (useful for tests).
+Lookup order and config-file syntax are documented in [External Tools (Advanced)](How-To-Use#external-tools-advanced). In the source tree the override file is `src/config/external_binaries.conf`.
 
 ---
 

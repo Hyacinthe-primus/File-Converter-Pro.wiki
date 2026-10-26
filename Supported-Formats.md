@@ -31,7 +31,7 @@
 | PDF + PDF | Merged PDF | Merge with sort order: current / name A→Z, Z→A / number ↑, ↓ / date oldest, newest first |
 | DOCX + DOCX | Merged DOCX | Merge with the same sort orders as PDFs |
 
-> **PDF → DOCX** has its own dedicated pipeline: `pdf2docx` (layout-preserving) → text-only fallback → image+text hybrid. Quality depends on the source PDF, scanned PDFs without an embedded text layer are only partially recoverable.
+> **PDF → DOCX** uses a dedicated `pdf2docx` pipeline with text-only and image+text fallbacks; quality caveats are listed in [Known Limitations](Known-Limitations).
 
 > **Batch conversion** supports a full 3×3 matrix of inputs and outputs:
 >
@@ -42,13 +42,7 @@
 > | **Images** (`.jpg` `.jpeg` `.png` `.bmp` `.gif` `.tiff` `.tif` `.webp`) | Pillow → PDF page | Image embedded in DOCX | Pillow re-encode |
 > | **TXT / RTF / XLSX / PPTX / HTML / EPUB** | Engine chain (PDF targets) | Engine chain (TXT/RTF → DOCX) | Via PDF render |
 
-> Batch conversion in the file list displays entries as numbered items (`1. name_of_file`) so the order is always clear.
-
-> **`.ppt` (legacy binary format)**: requires Microsoft Office or LibreOffice. python-pptx cannot open old `.ppt` files natively.
-
 > **PDF optimization / compression** (in-app feature) is powered by Ghostscript when available, with an internal fallback otherwise.
-
-> **Document inputs** also cover: `.odt` (OpenDocument Text), `.ods` (OpenDocument Spreadsheet), `.odp` (OpenDocument Presentation).
 
 ---
 
@@ -79,7 +73,7 @@ All image conversions use Pillow at maximum quality with EXIF metadata preserved
 >
 > Image formats are detected by **content**, not just by extension: HEIC/AVIF photos saved as `.png` or `.jpg` are still decoded correctly.
 
-> **Images → PDF with OCR**: any image (or set of images) can be converted to a **searchable PDF**: a normal PDF plus a hidden, selectable text layer that makes the text searchable/copyable. OCR runs through the bundled **scanlayer** library on top of **Tesseract** (auto-detected at runtime). Enable it with the "Use OCR for images in PDFs" checkbox on the conversion panel; images that can't be recognized fall back to a plain image embed. See [How To Use](How-To-Use) for the settings.
+> **Images → PDF with OCR**: any image (or set of images) can become a **searchable PDF** with a hidden, selectable text layer (OCR via the bundled **scanlayer** / **Tesseract**). See [How To Use → OCR](How-To-Use#ocr-images--searchable-pdf) for setup and fallback behavior.
 
 ---
 
@@ -114,4 +108,4 @@ All image conversions use Pillow at maximum quality with EXIF metadata preserved
 
 > **Video** input covers: `.mp4`, `.webm`, `.mov`, `.mkv`, `.avi`
 
-All audio and video conversions are powered by a bundled `ffmpeg` binary located automatically at runtime, with quality presets per format.
+Audio and video conversions use the bundled `ffmpeg` with per-format quality presets.

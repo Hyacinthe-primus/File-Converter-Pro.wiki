@@ -21,12 +21,10 @@ See [ROADMAP.md](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/mai
 - **Merge success messages fixed**: `pdf_merge_success` / `word_merge_success` / `images_merged_success` templates now use plain `{time}` placeholders (crash-safe formatting)
 - **Custom themes**: import `.fctheme` themes from Settings.
 - **External binary config**: all external tools (ffmpeg, Ghostscript, ImageMagick…) now resolve through one centralized lookup. PATH → app-local → common dirs → `src/config/external_binaries.conf`
-- **Automated test suite**: 350 tests covering conversion engines, fallback chains, architecture, OpenDocument conversions, custom themes, and cross-platform compatibility
+- **Automated test suite**: conversion engines, fallback chains, architecture, OpenDocument conversions, custom themes, and cross-platform compatibility
 
 **Upcoming highlights:**
 
-- **User profiles**: multiple independent profiles on the same machine
-- **Extended system notifications**: covering long-running batch conversions
 - **Dashboard upgrades**: period comparison, achievement timeline, PDF export
 - **Plugin system**: add custom converters via external Python scripts
 - **Local REST API**: integrate conversions into scripts and automation workflows

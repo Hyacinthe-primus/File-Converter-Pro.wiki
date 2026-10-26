@@ -117,7 +117,8 @@ File Converter Pro/
 │   │   ├── __init__.py                 # SRC_DIR, resource_path(), get_icon_path()
 │   │   ├── image_formats.py            # Content-based image detection & HEIC/AVIF decoding
 │   │   ├── odf_preview.py              # Native ODT/ODS/ODP preview parsing
-│   │   ├── tesseract_console.py        # Hide tesseract.exe console windows (Windows)
+│   │   ├── subprocess_console.py       # Hide console windows for external tools (Windows)
+│   │   ├── tesseract_console.py        # Register tesseract.exe with the console suppressor
 │   │   └── translation_mixin.py
 │   │
 │   ├── automation/
@@ -127,40 +128,40 @@ File Converter Pro/
 │   │   └── external_binaries.conf      # Optional path overrides for external tools
 │   │
 │   ├── styles/
-│   │   └── themes/
-│   │       ├── buttons.qss
-│   │       ├── history_calendar.qss
-│   │       ├── history_date.qss
-│   │       ├── window_card.qss
-│   │       ├── dark/
-│   │       │   ├── style.qss
-│   │       │   ├── advanced_conversions.qss
-│   │       │   ├── advanced_group.qss
-│   │       │   ├── contact_links.css
-│   │       │   ├── dashboard.qss
-│   │       │   ├── lang_scroll.qss
-│   │       │   ├── scrollbar.qss
-│   │       │   ├── settings.qss
-│   │       │   ├── splash.qss
-│   │       │   ├── templates.qss
-│   │       │   ├── terms.qss
-│   │       │   ├── terms_html.css
-│   │       │   └── window_card.qss
-│   │       ├── light/
-│   │       │   ├── style.qss
-│   │       │   ├── advanced_conversions.qss
-│   │       │   ├── advanced_group.qss
-│   │       │   ├── contact_links.css
-│   │       │   ├── dashboard.qss
-│   │       │   ├── lang_scroll.qss
-│   │       │   ├── scrollbar.qss
-│   │       │   ├── settings.qss
-│   │       │   ├── splash.qss
-│   │       │   ├── templates.qss
-│   │       │   ├── terms.qss
-│   │       │   ├── terms_html.css
-│   │       │   └── window_card.qss
-│   │       └── custom_themes/          # Imported / bundled .fctheme themes (runtime-created)
+│   │   ├── themes/
+│   │   │   ├── buttons.qss
+│   │   │   ├── history_calendar.qss
+│   │   │   ├── history_date.qss
+│   │   │   ├── window_card.qss
+│   │   │   ├── dark/
+│   │   │   │   ├── style.qss
+│   │   │   │   ├── advanced_conversions.qss
+│   │   │   │   ├── advanced_group.qss
+│   │   │   │   ├── contact_links.css
+│   │   │   │   ├── dashboard.qss
+│   │   │   │   ├── lang_scroll.qss
+│   │   │   │   ├── scrollbar.qss
+│   │   │   │   ├── settings.qss
+│   │   │   │   ├── splash.qss
+│   │   │   │   ├── templates.qss
+│   │   │   │   ├── terms.qss
+│   │   │   │   ├── terms_html.css
+│   │   │   │   └── window_card.qss
+│   │   │   └── light/
+│   │   │       ├── style.qss
+│   │   │       ├── advanced_conversions.qss
+│   │   │       ├── advanced_group.qss
+│   │   │       ├── contact_links.css
+│   │   │       ├── dashboard.qss
+│   │   │       ├── lang_scroll.qss
+│   │   │       ├── scrollbar.qss
+│   │   │       ├── settings.qss
+│   │   │       ├── splash.qss
+│   │   │       ├── templates.qss
+│   │   │       ├── terms.qss
+│   │   │       ├── terms_html.css
+│   │   │       └── window_card.qss
+│   │   └── custom_themes/              # Imported / bundled .fctheme themes (runtime-created)
 │   │
 │   ├── languages/
 │   │   ├── blank.lang
@@ -187,8 +188,10 @@ File Converter Pro/
 │   ├── Assets/                         # 68 achievement/rank/event images (.png, .svg) + app icons
 │   │
 │   └── SFX/                            # 25 sound effects (.ogg, .mp3)
-│   │
 ├── packaging/                          # Build tooling & installer scripts
+│   ├── dist/FCP/
+│   │   └── FCP.exe                     # Bundled executable + _internal/
+│   ├── build/                          # PyInstaller build intermediates
 │   ├── build.spec                      # PyInstaller spec for main app
 │   ├── quick_check.spec                # PyInstaller spec for quick check tool
 │   ├── setup.iss                       # Inno Setup installer script
@@ -200,28 +203,23 @@ File Converter Pro/
 │   ├── version_info.txt                # Version resource info
 │   └── installer_banner.png            # Installer banner image
 │
-├── tests/                              # Test suite (350 tests; modules listed in the folder)
+├── tests/                              # Test suite (modules listed in the folder)
 │
 ├── previews/                           # 16 screenshots/GIFs for README
 │
 ├── Output/
-│   └── FileConverterPro_Setup_v1.0.7.exe
-│
-├── build/                              # PyInstaller build intermediates
-├── dist/
-│   └── FCP/
-│       └── FCP.exe                     # Bundled executable + _internal/
+│   └── FileConverterPro_Setup_v{version}.exe
 │
 ├── pyproject.toml                      # Project metadata & dependencies
 ├── requirements.txt                    # Pinned dependencies
 ├── requirements-dev.txt                # Dev/Build dependencies (pytest, PyInstaller)
 │
 ├── .gitignore
+├── .gitattributes
 ├── README.md
 ├── ROADMAP.md
 ├── SECURITY.md
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
-├── COMMERCIAL_LICENSE.md
 └── LICENSE.md
 ```

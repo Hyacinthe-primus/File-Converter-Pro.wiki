@@ -50,7 +50,7 @@ OCR applies to all three image→PDF modes: a **single image → PDF**, **multip
 4. Pick the destination folder
 5. Watch the progress bar; a summary reports how many files were converted
 
-The file list shows entries as numbered items (`1. name_of_file`), so you can verify the order before converting. PDF → DOCX uses **Word COM → LibreOffice → native fallback**, so image-heavy PDFs (even oversized pages Word refuses) still produce a usable DOCX.
+The file list shows entries as numbered items (`1. name_of_file`), so you can verify the order before converting.
 
 ---
 
@@ -172,13 +172,13 @@ Access settings via **Ctrl+,** or the toolbar.
 
 **Themes**
 
-File Converter Pro ships with **Dark** and **Light** themes. The active theme follows your Windows setting by default, and you can toggle it anytime with **F2** or change it in **Settings → Themes**. Custom themes are fully supported across all dialogs including Advanced Conversions; the dialog listens to theme changes and re-applies styles instantly. Browse ready-made themes in the [FCP Themes repository](https://github.com/Hyacinthe-primus/FCP-themes), or build your own from its starter template. You can also zip a theme folder, rename it to `.fctheme`, and import it. See [Themes](Themes) for the full guide.
+File Converter Pro ships with **Dark** and **Light** themes. The active theme follows your Windows setting by default; toggle it with **F2** or change it in **Settings → Themes**. Custom themes, including Advanced Conversions styling, are covered in [Themes](Themes).
 
 **Conversion**
 - Default quality: Standard quality / High quality / Low quality
 - **Image → ICO layer size**: when converting an image to a `.ico` file, choose the icon layer size: **Multi** (recommended, embeds several sizes so Windows picks the sharpest one) or a single fixed size (256x256, 128x128, 64x64, 48x48, 32x32, 16x16)
-- **Use OCR for images in PDFs**: when converting images to PDF, run OCR per image so the output is a searchable PDF. It is a per-conversion checkbox on the Images → PDF panel (off by default). Images that can't be recognized fall back to a plain image embed
-- **OCR orientation**: how the page is oriented before OCR runs: **None** (no rotation), **Automatic** (auto-detect, recommended), or a **manual angle in degrees** (type a number to override auto-detection)
+- **Use OCR for images in PDFs**: per-conversion checkbox on the Images → PDF panel (off by default); see [OCR](#ocr-images--searchable-pdf)
+- **OCR orientation**: **None**, **Automatic** (recommended), or a **manual angle in degrees**
 
 ---
 
@@ -222,7 +222,7 @@ ocr              = false   # set to true to OCR image -> PDF rules into searchab
 
 Each entry under `[watch_folders]` is a named folder you define. The `rules` section maps input formats to one or more output formats.
 
-Add `ocr = true` to a watch folder or scheduled task to make its image -> PDF rules produce searchable PDFs, using the same orientation as the OCR setting in the app. Images where OCR finds no text are embedded as plain PDF pages instead, so a conversion never fails because of OCR. This also applies when merging images into a single PDF.
+Add `ocr = true` to a watch folder or scheduled task to make its image -> PDF rules produce searchable PDFs, using the same orientation as the [OCR setting](#ocr-images--searchable-pdf). The plain-image fallback and merged-PDF behavior are described there.
 
 ---
 
@@ -290,7 +290,7 @@ The Privacy tab lets you read the **Terms of Use** and **Privacy Policy** at any
 
 The Language tab lists all available translations. To switch, select a language and click OK.
 
-Want to add your own language? File Converter Pro supports community translations. See the [Contributing guide](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/CONTRIBUTING.md) for instructions on how to submit a new language file.
+Want to add your own language? See [Internationalization](Internationalization).
 
 ---
 
@@ -304,7 +304,7 @@ The Template Manager lets you save reusable conversion configurations and apply 
 - **Set as default template** to automatically apply it for that conversion type
 - **Apply this template** to use it on your current selection
 - **Edit** or **Remove** existing templates
-- **Import** and **Exporter** let you share templates as JSON files with others or back them up
+- **Import** and **Export** let you share templates as JSON files with others or back them up
 - Use **Search** and the **Type** filter to quickly find a template
 - **Refresh** reloads the template list
 
@@ -316,7 +316,7 @@ The Template Manager lets you save reusable conversion configurations and apply 
 
 ## External Tools (Advanced)
 
-Some conversions rely on third-party command-line tools: **7-Zip** (compression), **ffmpeg** / **ffprobe** (audio, video), **Ghostscript** (PDF), **ImageMagick** (images), **LibreOffice** (office documents), **wkhtmltopdf** (HTML), **pandoc** (document conversion), and **Tesseract** (OCR / searchable PDFs, used through the bundled **scanlayer** library).
+Some conversions rely on third-party command-line tools; see [Optional Tools](For-End-Users#optional-tools) for what each one unlocks and where to get it.
 
 When a conversion needs one of these tools, the app looks for it automatically in this order:
 
