@@ -1,8 +1,8 @@
 # For End Users
 
-No Python, no terminal, no setup beyond running an installer or extracting a zip.
+No Python and no terminal required. Install the app, then install FFmpeg if you need audio or video conversions.
 
-> **Note:** FFmpeg is bundled with the app, so audio/video conversions work out of the box. If the app ever runs without it (e.g. when launched from source), it will show you the download command.
+> **Note:** FFmpeg is **not bundled** with File Converter Pro. Audio and video conversions require FFmpeg to be installed separately. The app detects it automatically and shows the install command if it is missing. Document and image conversions work without it.
 
 > ![Main window - dark mode, file list, conversion options](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_main.png)
 
@@ -16,7 +16,7 @@ No Python, no terminal, no setup beyond running an installer or extracting a zip
 | **RAM** | 4 GB minimum / 8 GB recommended |
 | **Disk** | ~225 MB free |
 | **Display** | 1280 × 720 or higher |
-| **Dependencies** | None (fully self-contained) |
+| **Dependencies** | FFmpeg required for audio/video conversions. No Python installation required. |
 
 ---
 
@@ -61,10 +61,11 @@ $z="$env:TEMP\fcp.zip"; $d="$env:USERPROFILE\Downloads\FileConverterPro"; Invoke
 
 ## Optional Tools
 
-File Converter Pro works out of the box with zero dependencies. Every conversion has a built-in fallback. Installing any of these makes the app detect and use them automatically. No configuration needed.
+File Converter Pro works out of the box for document and image conversions. Audio and video conversions require FFmpeg. When any of the tools below is installed, the app detects and uses it automatically with no configuration needed.
 
 | Tool | What it unlocks | Where to get it |
 |------|----------------|-----------------|
+| **FFmpeg** | **Required for audio and video conversions** (MP3, WAV, AAC, OGG, FLAC, M4A, MP4, WEBM, MOV, MKV, AVI). Also used for media optimization. Includes `ffprobe`. | [Download](https://ffmpeg.org/download.html) or run `winget install -e --id Gyan.FFmpeg` |
 | **Microsoft Office** | Pixel-perfect DOCX/XLSX/PPTX → PDF via COM. Required for legacy `.ppt`. | Microsoft 365 or standalone Office |
 | **LibreOffice** | High-quality PPTX/XLSX → PDF when Office isn't installed. | [Download](https://www.libreoffice.org/download/download/) |
 | **Pandoc** | Better TXT / RTF / EPUB → PDF quality; RTF → DOCX with proper formatting. | [Download](https://pandoc.org/installing.html) |
@@ -82,10 +83,7 @@ Engine chains for each conversion are listed on [Supported Formats](Supported-Fo
 
 It is **strongly recommended** to add the File Converter Pro folder to your Windows Defender exclusion list. The installer offers to do this automatically.
 
-**Why?** The app bundles:
-- A `ffmpeg` binary (commonly flagged by heuristic scanners)
-- A PyInstaller-compiled executable (another common false-positive trigger)
-The app makes **no outbound network calls** during conversions. Any flag is a false positive.
+**Why?** The app includes a PyInstaller-compiled executable, which heuristic scanners sometimes flag. If you install FFmpeg into the app folder, its binaries may also be flagged. The app makes **no outbound network calls** during conversions. Any flag is a false positive.
 
 **Portable version, add exclusion manually:**
 ```powershell

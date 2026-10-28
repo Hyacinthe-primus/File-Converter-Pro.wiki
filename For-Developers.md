@@ -35,9 +35,9 @@ Everything is installed by `requirements.txt`; see [Credits](Credits) for the fu
 
 ---
 
-## Optional External Binaries
+## External Binaries
 
-Auto-detected at runtime; see [Optional Tools](For-End-Users#optional-tools) for install links and what each tool unlocks. In a source run the expected executables are `ffmpeg` / `ffprobe`, `gswin64c`, `magick`, `pandoc`, `pdflatex`, `wkhtmltopdf`, `soffice`, and `tesseract`.
+FFmpeg is required for audio/video conversions; the other tools are optional. All are auto-detected at runtime; see [Optional Tools](For-End-Users#optional-tools) for install links and what each tool unlocks. In a source run the expected executables are `ffmpeg` / `ffprobe`, `gswin64c`, `magick`, `pandoc`, `pdflatex`, `wkhtmltopdf`, `soffice`, and `tesseract`.
 
 Lookup order and config-file syntax are documented in [External Tools (Advanced)](How-To-Use#external-tools-advanced). In the source tree the override file is `src/config/external_binaries.conf`.
 

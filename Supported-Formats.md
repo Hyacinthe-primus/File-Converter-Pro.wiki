@@ -108,4 +108,4 @@ All image conversions use Pillow at maximum quality with EXIF metadata preserved
 
 > **Video** input covers: `.mp4`, `.webm`, `.mov`, `.mkv`, `.avi`
 
-Audio and video conversions use the bundled `ffmpeg` with per-format quality presets.
+Audio and video conversions require a separately installed `ffmpeg` (or one configured through `external_binaries.conf`), with per-format quality presets.

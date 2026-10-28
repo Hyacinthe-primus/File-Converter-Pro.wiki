@@ -325,9 +325,9 @@ When a conversion needs one of these tools, the app looks for it automatically i
 3. **Common system install locations** (e.g. `C:\Program Files\...`)
 4. **The config file** (see below)
 
-### Bundling a tool with the app
+### Using an app-local tool copy (optional)
 
-If you ship the app to someone (or use a portable copy), drop the tool executables into one of the app-local folders and they are picked up without any configuration:
+The app does **not** bundle FFmpeg or 7-Zip. Installing FFmpeg system-wide and leaving it on `PATH` is enough for normal use. If you prefer an app-local copy, or want to ship a portable folder with the tools, place the executables in one of these locations and the app will detect them automatically:
 
 | Tool | Install to (pick one) |
 |------|-----------------------|
