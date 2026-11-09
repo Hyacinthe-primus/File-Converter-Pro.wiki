@@ -15,6 +15,8 @@ For contributors, translators, and anyone who wants to run or build the project 
 
 > Python 3.13 is what the project is currently compiled against. Avoid very recent versions, not all libraries may support them yet.
 
+> The current source version is **1.0.8** (`src/app/__init__.py`, `pyproject.toml`, and `packaging/version_info.txt`).
+
 ---
 
 ## Clone & Install
@@ -37,7 +39,7 @@ Everything is installed by `requirements.txt`; see [Credits](Credits) for the fu
 
 ## External Binaries
 
-FFmpeg is required for audio/video conversions; the other tools are optional. All are auto-detected at runtime; see [Optional Tools](For-End-Users#optional-tools) for install links and what each tool unlocks. In a source run the expected executables are `ffmpeg` / `ffprobe`, `gswin64c`, `magick`, `pandoc`, `pdflatex`, `wkhtmltopdf`, `soffice`, and `tesseract`.
+FFmpeg is required for audio/video conversions; the other tools are optional. All are auto-detected at runtime; see [Optional Tools](For-End-Users#optional-tools) for install links and what each tool unlocks. In a source run the directly resolvable executables are `7z`/`7zz`, `ffmpeg`/`ffprobe`, `gswin64c`/`gs`, `magick`, `soffice`, `wkhtmltopdf`, `pandoc`, and `tesseract`. Pandoc may additionally use a LaTeX installation (`pdflatex`) when one is present.
 
 Lookup order and config-file syntax are documented in [External Tools (Advanced)](How-To-Use#external-tools-advanced). In the source tree the override file is `src/config/external_binaries.conf`.
 
@@ -81,6 +83,16 @@ python -m pytest tests/ -q
 
 # Run tests with error display
 python -m pytest tests/ --tb=short
+```
+
+Current suite: **1,067 passed, 8 skipped** (79 test modules plus `conftest.py`). The skips require Word/LibreOffice integration tools that are unavailable in the current environment.
+
+Conversion reliability regressions to run when touching shared helpers:
+
+```bash
+python -m pytest tests/test_conversion_pipeline.py tests/test_conversion_helpers_characterization.py -q
+python -m pytest tests/test_docx_to_pdf_consolidation.py tests/test_pdf_to_word_text_only.py -q
+python -m pytest tests/test_ocr_consolidation.py tests/test_ocr_merge_workers.py -q
 ```
 
 ### Architecture / structural tests
@@ -162,27 +174,34 @@ pip install pyinstaller
 winget install UPX.UPX
 ```
 
+`packaging/build.ps1` auto-detects `upx.exe` from PATH (then the optional `$UPX_FALLBACK_PATH`, including the standard WinGet install location). `packaging/build_quick_check.ps1` still contains its own placeholder; set that to your local `upx.exe` path if you build Quick Check separately.
+
 ### 2. Build the main application
 
+Run the build scripts from the `packaging/` folder: `build.ps1` looks for `build.spec` in the current directory.
+
 ```powershell
-.\packaging\build.ps1
+Set-Location packaging
+.\build.ps1
 ```
 
-Runs PyInstaller with `build.spec` and produces `dist/FCP/` (onedir output).
+Runs PyInstaller with `build.spec` and produces `packaging/dist/FCP/` (onedir output).
 
 ### 3. Build the Quick Check utility
 
 ```powershell
-.\packaging\build_quick_check.ps1
+.\build_quick_check.ps1
 ```
+
+This requires an existing `packaging/dist/FCP/` build and uses `quick_check.spec`. It is **not** run by `build_all.ps1`.
 
 ### 4. Package into an installer
 
 ```powershell
-.\packaging\build_installer.ps1
+.\build_installer.ps1
 ```
 
-Calls **Inno Setup** with `setup.iss` and produces `Output/FileConverterPro_Setup_<version>.exe`.
+Calls **Inno Setup** with `setup.iss` and produces `Output/FileConverterPro_Setup_<version>.exe`. This script resolves the project root itself, but it expects the `packaging/dist/FCP/` application build to exist.
 
 > Make sure **Inno Setup** is installed and on your PATH. Download: [jrsoftware.org/isinfo.php](https://jrsoftware.org/isinfo.php)
 
@@ -191,14 +210,17 @@ Calls **Inno Setup** with `setup.iss` and produces `Output/FileConverterPro_Setu
 > **Note:** The Quick Check utility is not included in this pipeline and must be built separately using `build_quick_check.ps1`.
 
 ```powershell
-.\packaging\build_all.ps1
+Set-Location packaging
+.\build_all.ps1
 ```
+
+`build_all.ps1` runs the main application build, the installer build, and then creates `Output/File_Converter_Pro_v<version>.zip` from `packaging/dist/FCP/` using 7-Zip. It also writes `Output/checksums.txt` with SHA-256 hashes for the installer and portable ZIP. Return to the repository root with `Set-Location ..` afterwards.
 
 ---
 
 ## Project Structure
 
-See the [Directory Tree](https://github.com/Hyacinthe-primus/File_Converter_Pro/wiki/Directory-Tree)
+See the [Directory Tree](Directory-Tree).
 
 **Main window inheritance chain:**
 

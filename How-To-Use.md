@@ -20,6 +20,8 @@
 3. Press **Ctrl+Shift+C** or click the Convert button
 4. The output file is saved in the same folder as the source by default
 
+Failed or cancelled PDF/Word conversions and PDF/DOCX merges preserve the existing destination file. Merge outputs are staged and validated before replacement; an existing merge from the same timestamp is never overwritten.
+
 ![Output folder in the settings](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/output_folder.png)
 
 ---
@@ -40,15 +42,19 @@ OCR applies to all three image→PDF modes: a **single image → PDF**, **multip
 
 > OCR needs Tesseract to be present. If it is not detected, scanlayer reports the missing dependency so you know what to install (see [External Tools](#external-tools-advanced)).
 
+> OCR currently applies to **images → PDF only**; there is no PDF → Word OCR stage. Text-only PDF → Word reports scanned/image-only PDFs instead of producing an empty document.
+
 ---
 
 ## Batch Conversion
 
-1. Add your files - any mix of DOCX, PDF, images (plus TXT/RTF/XLSX/PPTX/HTML/EPUB/ODT/ODS/ODP)
+1. Add supported files (what can be converted to each target is listed in [Supported Formats → Batch conversion](Supported-Formats#documents))
 2. Click **Batch Convert**
 3. Choose the target format: **PDF**, **DOCX**, or **PNG**
 4. Pick the destination folder
 5. Watch the progress bar; a summary reports how many files were converted
+
+Batch is not a universal 3×3 conversion matrix: PDF and DOCX identity copies are supported, images can target all three formats (except PSD/DNG/RAW), and document-to-DOCX support is limited to TXT, RTF, and ODT.
 
 The file list shows entries as numbered items (`1. name_of_file`), so you can verify the order before converting.
 
@@ -130,7 +136,9 @@ A full Matplotlib-powered analytics panel showing your conversion history at a g
 - Animated filled line chart – processed data volume per day
 - Animated donut chart – operation type breakdown
 - Animated horizontal bar chart – format evolution over time
-- Filterable history table with CSV/JSON/PDF export
+- Filterable history table with **CSV** and **JSON** export
+
+The separate **History** window also offers **Print to PDF** and **Export JSON**.
 
 <br/>
 
@@ -166,7 +174,7 @@ Access settings via **Ctrl+,** or the toolbar.
 - Show dashboard on startup
 - Create separate PDF per image (instead of merging)
 - Use system theme
-- Save frequent configurations automatically (creates `[Auto]` templates after batch conversions)
+- Save frequent configurations automatically (creates `[Auto]` templates after repeated successful operations)
 - Clean temporary files automatically (on app close and at batch start)
 - Create backup before conversion (`.bak` copy via `shutil.copy2`)
 
@@ -178,7 +186,7 @@ File Converter Pro ships with **Dark** and **Light** themes. The active theme fo
 - Default quality: Standard quality / High quality / Low quality
 - **Image → ICO layer size**: when converting an image to a `.ico` file, choose the icon layer size: **Multi** (recommended, embeds several sizes so Windows picks the sharpest one) or a single fixed size (256x256, 128x128, 64x64, 48x48, 32x32, 16x16)
 - **Use OCR for images in PDFs**: per-conversion checkbox on the Images → PDF panel (off by default); see [OCR](#ocr-images--searchable-pdf)
-- **OCR orientation**: **None**, **Automatic** (recommended), or a **manual angle in degrees**
+- **OCR orientation**: **None**, **Automatic** (recommended), or **Custom** to enter an angle in degrees
 
 ---
 
@@ -255,13 +263,15 @@ type  = "interval"
 hours = 6       # or: minutes = 30
 ```
 
-**`date`** – runs once at a specific date and time, then removes itself:
+**`date`** – runs once at a specific date and time. After a successful run, the task's `enabled` flag is set to `false` in its TOML file so it is not re-queued on startup; it is not deleted:
 
 ```toml
 [scheduled_tasks.one_time_export.trigger]
 type   = "date"
 run_at = "2026-06-03T23:45:00"   # ISO 8601 format
 ```
+
+If a one-time task fails, it stays enabled so it can retry on the next scheduler run.
 
 Each scheduled task also needs a path, output directory, and rules, same as watch folders:
 
@@ -296,15 +306,15 @@ Want to add your own language? See [Internationalization](Internationalization).
 
 ## Templates
 
-The Template Manager lets you save reusable conversion configurations and apply them whenever you need them.
+The [Template Manager](Templates) lets you save reusable conversion configurations and apply them whenever you need them.
 
 - **Create** a new template from scratch, or **Create from current settings** to save your current conversion options as a template
 - **Frequent configurations**: configurations you reuse often are promoted to `[Auto]` templates automatically (disable this in Settings)
 - Each template stores its type (e.g. PDF to Word Conversion), creation date, last used date, and its specific configuration (e.g. conversion mode)
-- **Set as default template** to automatically apply it for that conversion type
+- **Set as default template** to apply it silently for supported operation types (PDF → Word, Word → PDF, Images → PDF, compression, and file optimization)
 - **Apply this template** to use it on your current selection
 - **Edit** or **Remove** existing templates
-- **Import** and **Export** let you share templates as JSON files with others or back them up
+- **Export all templates** creates an importable JSON backup; **Export this template** shares one configuration; **Import** loads the backup format
 - Use **Search** and the **Type** filter to quickly find a template
 - **Refresh** reloads the template list
 
@@ -339,25 +349,32 @@ The app does **not** bundle FFmpeg or 7-Zip. Installing FFmpeg system-wide and l
 
 ### Forcing a specific tool path
 
-To override automatic detection for one or more tools, edit the config file:
+To override automatic detection for one or more tools, edit the config file. The app checks these locations in order:
 
 - Installed app: `<exe folder>\config\external_binaries.conf`
-- Portable / source: `config\external_binaries.conf` next to the app
+- Bundled app: `<exe folder>\_internal\config\external_binaries.conf`
+- Source run: `src\config\external_binaries.conf`
+- Working-directory fallback: `config\external_binaries.conf`
+
+The first existing file wins. Setting `FCP_EXTERNAL_BINARIES_CONF` makes that path the **only** config file considered.
 
 Fill in the full path to the executable, one per line:
 
 ```ini
 [binaries]
 ffmpeg = C:\ffmpeg\bin\ffmpeg.exe
+ffprobe = C:\ffmpeg\bin\ffprobe.exe
 ghostscript = D:\Tools\gs\bin\gswin64c.exe
 tesseract = C:\Program Files\Tesseract-OCR\tesseract.exe
 ```
 
+The config also recognizes `7z`, `imagemagick`, `libreoffice`, `wkhtmltopdf`, and `pandoc`.
+
 Accepted value syntax:
 
 - Absolute paths: `C:\tools\ffmpeg.exe`
-- Environment variables: `%LOCALAPPDATA%\ffmpeg\ffmpeg.exe` or `$LOCALAPPDATA/ffmpeg/ffmpeg.exe`
+- Environment variables: `%LOCALAPPDATA%\ffmpeg\ffmpeg.exe`
 - Home shortcut: `~\ffmpeg\ffmpeg.exe`
 - Relative paths (resolved against the folder that contains the `config/` folder): `fake_dir\gs.exe`
 
-Leave a value empty to keep automatic detection for that tool. An advanced override for the whole config file location exists via the `FCP_EXTERNAL_BINARIES_CONF` environment variable (used for portable installs and testing).
+Leave a value empty to keep automatic detection for that tool. WeasyPrint GTK/Pango DLL directories can be configured in the optional `[directories]` section as `weasyprint_dll = C:\GTK\bin; D:\msys64\ucrt64\bin`; the `WEASYPRINT_DLL_DIRECTORIES` environment variable is checked first.

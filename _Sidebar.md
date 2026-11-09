@@ -5,6 +5,7 @@
 **Getting Started**
 - [How To Use](How-To-Use)
 - [Supported Formats](Supported-Formats)
+- [Templates](Templates)
 
 **Users**
 - [For End Users](For-End-Users)

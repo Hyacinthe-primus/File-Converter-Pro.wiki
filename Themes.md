@@ -35,4 +35,10 @@ Theme-authoring documentation lives in one place so this page does not repeat it
 
 ## Theme storage
 
-Installed and manually copied themes live in `styles/custom_themes/` next to `FCP.exe`; in the source tree the folder is `src/styles/custom_themes/`. Each theme has its own folder there. Themes copied by hand appear in the picker after restarting the app.
+Installed and manually copied themes live in `styles/custom_themes/` inside the application's resource folder:
+
+- Frozen onedir build: `_internal\styles\custom_themes\`
+- Source run: `src\styles\custom_themes\`
+- Built-in themes: `_internal\styles\themes\{dark,light}\` (or `src\styles\themes\` from source)
+
+Each theme has its own folder containing `metadata.ini` and the required QSS/CSS files. A `.fctheme` file is a ZIP package of that folder; importing it extracts the theme into `custom_themes/`. Themes copied by hand appear in the picker after restarting the app.

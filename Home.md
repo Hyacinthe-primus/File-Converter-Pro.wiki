@@ -10,23 +10,25 @@
 
 ## New Here?
 
-- [[How To Use]] – Workflows, keyboard shortcuts, context menu, projects
-- [[Supported Formats]] – Full format tables for documents, images, audio, and video
+- [How To Use](How-To-Use) – Workflows, keyboard shortcuts, context menu, projects
+- [Supported Formats](Supported-Formats) – Full format tables for documents, images, audio, and video
+- [Templates](Templates) – Reusable conversion presets and automatic templates
 
 ## Seeking for help?
 
-- [[For End Users]] – System requirements, install options, antivirus notes
-- [[For Developers]] – Clone, dependencies, dev flags, build pipeline
-- [[Known Limitations]] – Current constraints and caveats
+- [For End Users](For-End-Users) – System requirements, install options, antivirus notes
+- [For Developers](For-Developers) – Clone, dependencies, dev flags, build pipeline
+- [Known Limitations](Known-Limitations) – Current constraints and caveats
+- [Themes](Themes) – Install, create, and publish custom themes
 
 ## Project
 
-- [[Directory Tree]] – Full project directory structure
-- [[Internationalization]] – How to add a translation
-- [[How It Compares]] – Comparison with other tools
-- [[Roadmap]] – Planned features
-- [[Credits]] – Open-source libraries and acknowledgements
-- [[License]] – Licensing and legal
+- [Directory Tree](Directory-Tree) – Full project directory structure
+- [Internationalization](Internationalization) – How to add a translation
+- [How It Compares](How-It-Compares) – Comparison with other tools
+- [Roadmap](Roadmap) – Planned features
+- [Credits](Credits) – Open-source libraries and acknowledgements
+- [License](License) – Licensing and legal
 
 ## How to contribute?
 

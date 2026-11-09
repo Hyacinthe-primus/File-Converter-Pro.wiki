@@ -22,24 +22,28 @@ No Python and no terminal required. Install the app, then install FFmpeg if you 
 
 ## Download & Install
 
+> **v1.0.8 is the upcoming release.** The `main` source tree is versioned 1.0.8.
+
 ### Option A: Installer *(recommended)*
 
-Download the latest **`FileConverterPro_Setup_v1.0.7.exe`** from the [Releases](https://github.com/Hyacinthe-primus/File_Converter_Pro/releases) page and run it.
+Download the latest **`FileConverterPro_Setup_v1.0.8.exe`** from the [Releases](https://github.com/Hyacinthe-primus/File_Converter_Pro/releases) page and run it.
 
 The installer:
-- Supports both **English**, **French**, **Italian** and **Russian** during setup
+- Supports **English**, **French**, **Italian**, **Russian**, and **Turkish** during setup
 - Runs **without administrator rights**
 - Targets **64-bit Windows only** (Windows 10 / 11)
 - Optionally creates a **Desktop shortcut**
+- Optionally adds Explorer **context-menu integration**
 - Optionally associates **`.fcproj`** project files with the app
 - Offers to add a **Windows Defender exclusion** for the install folder (recommended)
+
 Once installed, launch from the Start Menu or Desktop shortcut.
 
 ### Option B: Portable *(no install)*
 
 Download the portable `.zip` from the [Releases](https://github.com/Hyacinthe-primus/File_Converter_Pro/releases) page, extract it anywhere, and run `FCP.exe` directly.
 
-All settings, history, and achievements are stored in the same folder. Move the folder, everything moves with it.
+The portable build keeps its settings, history, and achievement data inside the extracted folder, so moving the folder keeps everything together. Settings and the encryption key sit beside `FCP.exe`; the SQLite databases live in the `_internal/` data folder. The only exception is a small donor-return marker stored in `%APPDATA%\FileConverterPro\`.
 
 > ⚠️ The portable version does not create automatic file associations for `.fcproj` files. You can still open project files via **File → Open Project** inside the app, or via **Open with → File Converter Pro**.
 
@@ -47,12 +51,12 @@ All settings, history, and achievements are stored in the same folder. Move the 
 
 **Installer:**
 ```powershell
-$f="$env:TEMP\fcp.exe"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File_Converter_Pro/releases/latest/download/FileConverterPro_Setup_v1.0.7.exe" -OutFile $f; Start-Process $f "/SILENT" -Wait; Remove-Item $f
+$f="$env:TEMP\fcp.exe"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File_Converter_Pro/releases/download/v1.0.8/FileConverterPro_Setup_v1.0.8.exe" -OutFile $f; Start-Process $f "/SILENT" -Wait; Remove-Item $f
 ```
 
 **Portable:**
 ```powershell
-$z="$env:TEMP\fcp.zip"; $d="$env:USERPROFILE\Downloads\FileConverterPro"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File_Converter_Pro/releases/latest/download/File_Converter_Pro_v1.0.7.zip" -OutFile $z; Expand-Archive $z -DestinationPath $d -Force; Remove-Item $z; Start-Process explorer.exe $d
+$z="$env:TEMP\fcp.zip"; $d="$env:USERPROFILE\Downloads\FileConverterPro"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File_Converter_Pro/releases/download/v1.0.8/File_Converter_Pro_v1.0.8.zip" -OutFile $z; Expand-Archive $z -DestinationPath $d -Force; Remove-Item $z; Start-Process explorer.exe $d
 ```
 
 > Run as a regular user, no admin needed. The installer installs silently and cleans up. The portable version extracts to your Downloads folder and opens it automatically.
@@ -66,14 +70,14 @@ File Converter Pro works out of the box for document and image conversions. Audi
 | Tool | What it unlocks | Where to get it |
 |------|----------------|-----------------|
 | **FFmpeg** | **Required for audio and video conversions** (MP3, WAV, AAC, OGG, FLAC, M4A, MP4, WEBM, MOV, MKV, AVI). Also used for media optimization. Includes `ffprobe`. | [Download](https://ffmpeg.org/download.html) or run `winget install -e --id Gyan.FFmpeg` |
-| **Microsoft Office** | Pixel-perfect DOCX/XLSX/PPTX → PDF via COM. Required for legacy `.ppt`. | Microsoft 365 or standalone Office |
-| **LibreOffice** | High-quality PPTX/XLSX → PDF when Office isn't installed. | [Download](https://www.libreoffice.org/download/download/) |
-| **Pandoc** | Better TXT / RTF / EPUB → PDF quality; RTF → DOCX with proper formatting. | [Download](https://pandoc.org/installing.html) |
-| **MiKTeX** | Enables Pandoc's LaTeX pipeline for best typographic output. Install alongside Pandoc. | [Download](https://miktex.org/download) |
+| **Microsoft Office** | Pixel-perfect DOCX/XLSX/PPTX → PDF and OpenDocument conversions via COM. | Microsoft 365 or standalone Office |
+| **LibreOffice** | High-quality Office/OpenDocument conversions when Office isn't installed. | [Download](https://www.libreoffice.org/download/download/) |
+| **Pandoc** | Primary EPUB → PDF rendering; MiKTeX enables its LaTeX pipeline for the best typographic output. | [Download](https://pandoc.org/installing.html) |
+| **MiKTeX** | Works with Pandoc for high-quality EPUB → PDF typesetting. Install alongside Pandoc. | [Download](https://miktex.org/download) |
 | **wkhtmltopdf** | Best HTML → PDF rendering (full CSS, fonts, local images). | [Download](https://wkhtmltopdf.org/downloads.html) |
 | **Ghostscript** | Better PDF optimization / compression (smaller files). | [Download](https://ghostscript.com/releases/gsdnld.html) |
 | **Tesseract** | OCR engine used by the bundled **scanlayer** library to convert images into **searchable PDFs** (selectable/copyable text). Optional, images still convert to plain PDFs without it. | [Download](https://github.com/tesseract-ocr/tesseract) |
-| **ImageMagick** | Fallback engine for PSD conversion. | [Download](https://imagemagick.org/script/download.php) |
+| **ImageMagick** | Required for image → PSD output. | [Download](https://imagemagick.org/script/download.php) |
 
 Engine chains for each conversion are listed on [Supported Formats](Supported-Formats).
 
@@ -83,7 +87,7 @@ Engine chains for each conversion are listed on [Supported Formats](Supported-Fo
 
 It is **strongly recommended** to add the File Converter Pro folder to your Windows Defender exclusion list. The installer offers to do this automatically.
 
-**Why?** The app includes a PyInstaller-compiled executable, which heuristic scanners sometimes flag. If you install FFmpeg into the app folder, its binaries may also be flagged. The app makes **no outbound network calls** during conversions. Any flag is a false positive.
+**Why?** The app includes a PyInstaller-compiled executable, which heuristic scanners sometimes flag. If you install FFmpeg into the app folder, its binaries may also be flagged. Conversions are fully local: **no files are uploaded**. The only routine outbound request is a startup update check against GitHub's Releases API. Any flag is a false positive.
 
 **Portable version, add exclusion manually:**
 ```powershell
