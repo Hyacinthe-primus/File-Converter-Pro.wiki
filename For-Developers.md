@@ -22,8 +22,8 @@ For contributors, translators, and anyone who wants to run or build the project 
 ## Clone & Install
 
 ```bash
-git clone https://github.com/Hyacinthe-primus/File_Converter_Pro.git
-cd File_Converter_Pro
+git clone https://github.com/Hyacinthe-primus/File-Converter-Pro.git
+cd File-Converter-Pro
 pip install -r requirements.txt
 pip install -r requirements-dev.txt             # Dev/Build dependencies
 python src/main.py
@@ -55,7 +55,7 @@ This prints all available flags (language, theme, context menu, achievement comm
 
 <br/>
 
-> ![CLI mode - achievement commands in terminal](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_cli.png)
+> ![CLI mode - achievement commands in terminal](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/preview_cli.png)
 
 <br/>
 

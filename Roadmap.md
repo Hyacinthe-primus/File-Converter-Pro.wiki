@@ -1,6 +1,6 @@
 # Roadmap
 
-See [ROADMAP.md](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/ROADMAP.md) for the full planned feature list.
+See [ROADMAP.md](https://github.com/Hyacinthe-primus/File-Converter-Pro/blob/main/ROADMAP.md) for the full planned feature list.
 
 **Recently shipped:**
 

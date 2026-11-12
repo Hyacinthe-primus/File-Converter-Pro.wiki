@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/src/Assets/icon.png" width="120" alt="File Converter Pro logo">
+  <img src="https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/src/Assets/icon.png" width="120" alt="File Converter Pro logo">
 
   ### Welcome to the File Converter Pro wiki!
 </div>
@@ -32,4 +32,4 @@
 
 ## How to contribute?
 
-Please read the [Contributing guide](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/CONTRIBUTING.md).
+Please read the [Contributing guide](https://github.com/Hyacinthe-primus/File-Converter-Pro/blob/main/CONTRIBUTING.md).

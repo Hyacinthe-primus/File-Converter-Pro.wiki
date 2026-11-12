@@ -23,4 +23,4 @@ Anyone can add a new language without touching the source code:
 3. The new language is detected and listed in **Settings** automatically on next launch.
 4. When translating, keep **every key** that exists in `fr.json` (the source language): a structural test (`tests/test_architecture.py`) checks all eight bundled language files for missing keys, and all strings used in the code as named keys must exist in `fr.json`.
 
-See [CONTRIBUTING.md](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/CONTRIBUTING.md) for a step-by-step guide.
+See [CONTRIBUTING.md](https://github.com/Hyacinthe-primus/File-Converter-Pro/blob/main/CONTRIBUTING.md) for a step-by-step guide.

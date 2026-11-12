@@ -1,6 +1,6 @@
 # Supported Formats
 
-> ![Format selection – document, image, audio, video tabs](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_formats.png)
+> ![Format selection – document, image, audio, video tabs](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/preview_formats.png)
 
 ---
 

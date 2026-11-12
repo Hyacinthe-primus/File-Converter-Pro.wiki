@@ -2,7 +2,7 @@
 
 Templates are reusable conversion presets. Open the **Template Manager** from the **Templates** action in the main toolbar. Templates are stored in the application database and can be applied to the main window, merge dialogs, split dialog, protection dialog, compression dialog, and file-optimization flow.
 
-> ![Template Manager](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/template.png)
+> ![Template Manager](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/template.png)
 
 ---
 

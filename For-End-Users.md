@@ -4,7 +4,7 @@ No Python and no terminal required. Install the app, then install FFmpeg if you 
 
 > **Note:** FFmpeg is **not bundled** with File Converter Pro. Audio and video conversions require FFmpeg to be installed separately. The app detects it automatically and shows the install command if it is missing. Document and image conversions work without it.
 
-> ![Main window - dark mode, file list, conversion options](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_main.png)
+> ![Main window - dark mode, file list, conversion options](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/preview_main.png)
 
 ---
 
@@ -26,7 +26,7 @@ No Python and no terminal required. Install the app, then install FFmpeg if you 
 
 ### Option A: Installer *(recommended)*
 
-Download the latest **`FileConverterPro_Setup_v1.0.8.exe`** from the [Releases](https://github.com/Hyacinthe-primus/File_Converter_Pro/releases) page and run it.
+Download the latest **`FileConverterPro_Setup_v1.0.8.exe`** from the [Releases](https://github.com/Hyacinthe-primus/File-Converter-Pro/releases) page and run it.
 
 The installer:
 - Supports **English**, **French**, **Italian**, **Russian**, and **Turkish** during setup
@@ -41,7 +41,7 @@ Once installed, launch from the Start Menu or Desktop shortcut.
 
 ### Option B: Portable *(no install)*
 
-Download the portable `.zip` from the [Releases](https://github.com/Hyacinthe-primus/File_Converter_Pro/releases) page, extract it anywhere, and run `FCP.exe` directly.
+Download the portable `.zip` from the [Releases](https://github.com/Hyacinthe-primus/File-Converter-Pro/releases) page, extract it anywhere, and run `FCP.exe` directly.
 
 The portable build keeps its settings, history, and achievement data inside the extracted folder, so moving the folder keeps everything together. Settings and the encryption key sit beside `FCP.exe`; the SQLite databases live in the `_internal/` data folder. The only exception is a small donor-return marker stored in `%APPDATA%\FileConverterPro\`.
 
@@ -51,12 +51,12 @@ The portable build keeps its settings, history, and achievement data inside the 
 
 **Installer:**
 ```powershell
-$f="$env:TEMP\fcp.exe"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File_Converter_Pro/releases/download/v1.0.8/FileConverterPro_Setup_v1.0.8.exe" -OutFile $f; Start-Process $f "/SILENT" -Wait; Remove-Item $f
+$f="$env:TEMP\fcp.exe"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File-Converter-Pro/releases/download/v1.0.8/FileConverterPro_Setup_v1.0.8.exe" -OutFile $f; Start-Process $f "/SILENT" -Wait; Remove-Item $f
 ```
 
 **Portable:**
 ```powershell
-$z="$env:TEMP\fcp.zip"; $d="$env:USERPROFILE\Downloads\FileConverterPro"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File_Converter_Pro/releases/download/v1.0.8/File_Converter_Pro_v1.0.8.zip" -OutFile $z; Expand-Archive $z -DestinationPath $d -Force; Remove-Item $z; Start-Process explorer.exe $d
+$z="$env:TEMP\fcp.zip"; $d="$env:USERPROFILE\Downloads\FileConverterPro"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File-Converter-Pro/releases/download/v1.0.8/File_Converter_Pro_v1.0.8.zip" -OutFile $z; Expand-Archive $z -DestinationPath $d -Force; Remove-Item $z; Start-Process explorer.exe $d
 ```
 
 > Run as a regular user, no admin needed. The installer installs silently and cleans up. The portable version extracts to your Downloads folder and opens it automatically.
@@ -96,7 +96,7 @@ Add-MpPreference -ExclusionPath "C:\Your\Folder\FCP"
 
 **If you get "application control policy blocked this file":**
 
-> ![Unhandled error](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/unhandled_exception.png)
+> ![Unhandled error](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/unhandled_exception.png)
 
 Run this in a **PowerShell terminal as Administrator**, replacing the path with yours:
 

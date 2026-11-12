@@ -22,7 +22,7 @@
 
 Failed or cancelled PDF/Word conversions and PDF/DOCX merges preserve the existing destination file. Merge outputs are staged and validated before replacement; an existing merge from the same timestamp is never overwritten.
 
-![Output folder in the settings](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/output_folder.png)
+![Output folder in the settings](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/output_folder.png)
 
 ---
 
@@ -86,7 +86,7 @@ Each tab keeps its own file list, target format, and notes, so you can switch be
 
 Right-click any supported file in File Explorer -> **Convert with FCP** -> choose the target format. A Quick Convert window opens, runs the conversion, and closes automatically.
 
-> ![Context menu behavior](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_context_menu.gif)
+> ![Context menu behavior](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/preview_context_menu.gif)
 
 ---
 
@@ -142,7 +142,7 @@ The separate **History** window also offers **Print to PDF** and **Export JSON**
 
 <br/>
 
-> ![Showing dashboard animations](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview3.gif)
+> ![Showing dashboard animations](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/preview3.gif)
 
 ---
 
@@ -156,7 +156,7 @@ A complete gamification system backed by SQLite:
 
 <br/>
 
-> ![Achievement unlock animation](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview4.gif)
+> ![Achievement unlock animation](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/preview4.gif)
 
 ---
 
@@ -194,11 +194,11 @@ File Converter Pro ships with **Dark** and **Light** themes. The active theme fo
 
 The Automation tab shows the current state of your watch folders and scheduled tasks. Configuration is done via TOML files in the `automation/` folder (click **Open automation/ folder** to open it directly). This folder is empty by default, you need to create your own TOML file(s).
 
-You can either create one TOML file per watch folder/task, or put all your configurations in a single file. An example covering both watch folders and scheduled tasks is available here: [example_automation.toml](https://github.com/Hyacinthe-primus/File_Converter_Pro/blob/main/src/automation/example_automation.toml).
+You can either create one TOML file per watch folder/task, or put all your configurations in a single file. An example covering both watch folders and scheduled tasks is available here: [example_automation.toml](https://github.com/Hyacinthe-primus/File-Converter-Pro/blob/main/src/automation/example_automation.toml).
 
 <br/>
 
-> ![Automation tab](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/automation.png)
+> ![Automation tab](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/automation.png)
 
 **Automation daemon**
 
@@ -320,7 +320,7 @@ The [Template Manager](Templates) lets you save reusable conversion configuratio
 
 <br/>
 
-> ![Template Manager](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/template.png)
+> ![Template Manager](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/template.png)
 
 <br/>
 

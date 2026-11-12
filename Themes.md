@@ -2,7 +2,7 @@
 
 File Converter Pro ships with **Dark** and **Light** themes. The active theme follows your Windows setting by default; toggle it with **F2** or override it in **Settings → Themes**. Custom themes apply instantly across the app, including the Advanced Conversions dialog.
 
-> ![Custom theme preview](https://raw.githubusercontent.com/Hyacinthe-primus/File_Converter_Pro/main/previews/preview_custom_theme.png)
+> ![Custom theme preview](https://raw.githubusercontent.com/Hyacinthe-primus/File-Converter-Pro/main/previews/preview_custom_theme.png)
 
 ---
 
