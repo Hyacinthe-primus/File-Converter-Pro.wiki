@@ -10,5 +10,6 @@
 | **Forced Quick Convert cancellation** | Quick Convert uses cooperative cancellation first. If an engine remains stuck beyond the grace period, the context-menu process can force-exit, which may leave a temporary/staging file or an external Word/LibreOffice process. |
 | **Settings dialog scale-in** | On Windows, the Settings dialog briefly scales in when opened. Qt geometry remains fixed at `650×550`; a temporary DWM transition-disable test did not remove the effect and was reverted. This is a presentation issue only. |
 | **`.ppt` legacy format** | Requires Microsoft Office or LibreOffice. python-pptx cannot open old binary `.ppt` files natively. |
-| **Manual distribution** | Not on the Microsoft Store. Distributed via GitHub, Official WebSite [file-converter](https://file-converter-pro.org/) and [Itch.io](https://hyacinthe-primus.itch.io/file-converter-pro). |
+| **Manual distribution** | Available on the [Microsoft Store](https://apps.microsoft.com/detail/9NSV0DS5R6JH), GitHub, the official website [file-converter](https://file-converter-pro.org/) and [Itch.io](https://hyacinthe-primus.itch.io/file-converter-pro). |
+| **Store build differences** | The Microsoft Store version has no Explorer context-menu entry and no daemon autostart. Watch folders and scheduled tasks run while the app is open. The installer version includes both. |
 | **Solo development** | Progression depends on availability outside of studies. |

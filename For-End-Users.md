@@ -22,9 +22,18 @@ No Python and no terminal required. Install the app, then install FFmpeg if you 
 
 ## Download & Install
 
-> **v1.0.8 is the upcoming release.** The `main` source tree is versioned 1.0.8.
+> Current version: **1.0.8**.
 
-### Option A: Installer *(recommended)*
+### Option A: Microsoft Store *(easiest)*
+
+Install **[File Converter Pro (Prime Enterprises)](https://apps.microsoft.com/detail/9NSV0DS5R6JH)** from the Microsoft Store.
+
+- Installs and updates automatically
+- No installer and no administrator rights
+- The Store build has **no Explorer right-click entry**
+- Watch folders and scheduled tasks run **while the app is open**; there is no daemon autostart at login
+
+### Option B: Installer *(full features)*
 
 Download the latest **`FileConverterPro_Setup_v1.0.8.exe`** from the [Releases](https://github.com/Hyacinthe-primus/File-Converter-Pro/releases) page and run it.
 
@@ -39,15 +48,15 @@ The installer:
 
 Once installed, launch from the Start Menu or Desktop shortcut.
 
-### Option B: Portable *(no install)*
+### Option C: Portable *(no install)*
 
 Download the portable `.zip` from the [Releases](https://github.com/Hyacinthe-primus/File-Converter-Pro/releases) page, extract it anywhere, and run `FCP.exe` directly.
 
-The portable build keeps its settings, history, and achievement data inside the extracted folder, so moving the folder keeps everything together. Settings and the encryption key sit beside `FCP.exe`; the SQLite databases live in the `_internal/` data folder. The only exception is a small donor-return marker stored in `%APPDATA%\FileConverterPro\`.
+Settings, history and achievements are stored in `%LOCALAPPDATA%\FileConverterPro`, so you can move or replace the app folder without losing your data. To keep the data beside the app instead, set `FCP_DATA_DIR` to an absolute folder before launching. A small donor-return marker is stored in `%APPDATA%\FileConverterPro\`.
 
 > ⚠️ The portable version does not create automatic file associations for `.fcproj` files. You can still open project files via **File → Open Project** inside the app, or via **Open with → File Converter Pro**.
 
-### Option C: One-line PowerShell install
+### Option D: One-line PowerShell install
 
 **Installer:**
 ```powershell

@@ -8,6 +8,12 @@
 
 **File Converter Pro** is a free, offline, open-source file conversion tool for **Windows** (for now).
 
+## Get it
+
+- [Microsoft Store](https://apps.microsoft.com/detail/9NSV0DS5R6JH) – installs and updates automatically
+- [GitHub Releases](https://github.com/Hyacinthe-primus/File-Converter-Pro/releases) – installer and portable ZIP
+- [Official website](https://file-converter-pro.org/) – download and documentation
+
 ## New Here?
 
 - [How To Use](How-To-Use) – Workflows, keyboard shortcuts, context menu, projects
