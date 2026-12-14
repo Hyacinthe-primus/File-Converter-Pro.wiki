@@ -56,19 +56,20 @@ Settings, history and achievements are stored in `%LOCALAPPDATA%\FileConverterPr
 
 > ⚠️ The portable version does not create automatic file associations for `.fcproj` files. You can still open project files via **File → Open Project** inside the app, or via **Open with → File Converter Pro**.
 
-### Option D: One-line PowerShell install
+### Option D: winget *(one command)*
 
-**Installer:**
 ```powershell
-$f="$env:TEMP\fcp.exe"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File-Converter-Pro/releases/download/v1.0.8/FileConverterPro_Setup_v1.0.8.exe" -OutFile $f; Start-Process $f "/SILENT" -Wait; Remove-Item $f
+winget install --id Hyacinthe-primus.FileConverterPro
 ```
 
-**Portable:**
-```powershell
-$z="$env:TEMP\fcp.zip"; $d="$env:USERPROFILE\Downloads\FileConverterPro"; Invoke-WebRequest "https://github.com/Hyacinthe-primus/File-Converter-Pro/releases/download/v1.0.8/File_Converter_Pro_v1.0.8.zip" -OutFile $z; Expand-Archive $z -DestinationPath $d -Force; Remove-Item $z; Start-Process explorer.exe $d
-```
+Installs the same **full-featured build** as the installer, with no browser and no manual download:
 
-> Run as a regular user, no admin needed. The installer installs silently and cleans up. The portable version extracts to your Downloads folder and opens it automatically.
+- Context-menu integration and background watch folders are included (unlike the Store build)
+- Runs as a regular user, no admin needed
+- Update in place with `winget upgrade --id Hyacinthe-primus.FileConverterPro`
+- New releases reach winget a few hours after they are published on GitHub; `winget install` always takes the newest version available
+
+> `winget` comes from **App Installer**, preinstalled on Windows 11 and usually present on Windows 10. If `winget` is not recognized, install or update **App Installer** from the Microsoft Store.
 
 ---
 
